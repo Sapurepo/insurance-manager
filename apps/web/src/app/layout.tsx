@@ -6,7 +6,7 @@ import { AppProviders } from "@/providers/appProviders";
 
 export const metadata: Metadata = {
   title: "보험 고객 관리",
-  description: "보험 고객 관리 app.",
+  description: "보험 설계사용 고객 관리",
 };
 
 export default function RootLayout({

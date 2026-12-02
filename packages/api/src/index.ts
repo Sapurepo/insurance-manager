@@ -12,3 +12,4 @@ export {
   resolveErrorKind,
   getErrorMessage,
 } from "./apiError";
+export { createBffHandler } from "./bff";

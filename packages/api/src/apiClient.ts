@@ -20,6 +20,7 @@ export interface ApiClientOptions {
 export interface ApiClient {
   get<T>(endpoint: string): Promise<T>;
   post<T>(endpoint: string, body?: unknown): Promise<T>;
+  put<T>(endpoint: string, body?: unknown): Promise<T>;
   patch<T>(endpoint: string, body?: unknown): Promise<T>;
   delete<T>(endpoint: string): Promise<T>;
 }
@@ -94,6 +95,12 @@ export function createApiClient({
     post<T>(endpoint: string, body?: unknown) {
       return request<T>(endpoint, {
         method: "POST",
+        body: body ? JSON.stringify(body) : undefined,
+      });
+    },
+    put<T>(endpoint: string, body?: unknown) {
+      return request<T>(endpoint, {
+        method: "PUT",
         body: body ? JSON.stringify(body) : undefined,
       });
     },
