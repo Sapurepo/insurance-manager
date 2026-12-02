@@ -9,6 +9,7 @@ import {
   type MessageTone,
   type ParseResult,
   STANDARD_DISCLAIMER,
+  tableFromPdf,
 } from "@insurance/domain/disclosure";
 import {
   Button,
@@ -16,11 +17,13 @@ import {
   GooeyNav,
   Input,
   inputVariants,
+  PasswordInput,
   toast,
 } from "@insurance/ui";
 import { useRef, useState } from "react";
 
 import type { Customer } from "@/features/book/book";
+import { PdfPasswordError, readPdfPages } from "../hiraPdf";
 import { ProductList } from "./productList";
 
 const TONES: { tone: MessageTone; label: string }[] = [
@@ -258,12 +261,48 @@ export function DisclosureScreen({
     result: DisclosureResult;
   } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  // PDF 에서 읽은 줄(여러 파일을 합친다)과, 비밀번호를 기다리는 PDF. 비밀번호는 열고 나면 바로 지운다.
+  const [pdfRows, setPdfRows] = useState<Record<string, string>[]>([]);
+  const [locked, setLocked] = useState<File[]>([]);
+  const [password, setPassword] = useState("");
   const asOfDate = todayKst();
 
   const run = (input: string) => {
     if (!input.trim())
       return toast.warning("심평원에서 내려받은 표를 붙여넣어 주세요.");
     setDone(analyze(input, { asOfDate }));
+  };
+
+  const loadPdfs = async (files: File[], pw?: string) => {
+    let rows = pdfRows;
+    let waiting: File[] = [];
+    for (const [i, file] of files.entries()) {
+      try {
+        const table = tableFromPdf(await readPdfPages(file, pw));
+        if (!table) {
+          toast.error(
+            `${file.name}: 표를 찾지 못했어요. 심평원에서 받은 PDF 인지 확인해 주세요.`,
+          );
+          continue;
+        }
+        rows = rows.concat(
+          table.rows.map((r) =>
+            Object.fromEntries(table.headers.map((h, j) => [h, r[j] ?? ""])),
+          ),
+        );
+      } catch (e) {
+        if (e instanceof PdfPasswordError) {
+          waiting = files.slice(i);
+          if (pw) toast.error("비밀번호가 맞지 않아요.");
+          break;
+        }
+        toast.error(`${file.name}: PDF 를 읽지 못했어요.`);
+      }
+    }
+    setLocked(waiting);
+    if (!waiting.length) setPassword("");
+    setPdfRows(rows);
+    if (rows.length) setDone(analyze(rows, { asOfDate }));
   };
 
   const result = done?.result;
@@ -278,8 +317,9 @@ export function DisclosureScreen({
       >
         <p className="text-caption1-r text-body">
           심평원 「내 진료정보 열람」·「내가 먹는 약」에서 받은 표(CSV·엑셀에서
-          복사한 내용)를 넣어 주세요. 입력 내용은 이 기기에서만 처리되고 서버로
-          보내지 않아요. 저장도 하지 않아 화면을 벗어나면 사라져요.
+          복사한 내용)를 넣거나, 내려받은 PDF 를 그대로 불러오세요(여러 개
+          가능). 입력 내용은 이 기기에서만 처리되고 서버로 보내지 않아요. 저장도
+          하지 않아 화면을 벗어나면 사라져요.
         </p>
         <textarea
           aria-label="심평원 진료 기록"
@@ -307,6 +347,9 @@ export function DisclosureScreen({
             onClick={() => {
               setText("");
               setDone(null);
+              setPdfRows([]);
+              setLocked([]);
+              setPassword("");
             }}
           >
             지우기
@@ -314,12 +357,16 @@ export function DisclosureScreen({
           <input
             ref={fileRef}
             type="file"
-            aria-label="심평원 CSV 파일"
-            accept=".csv,.txt,.tsv,text/csv,text/plain"
+            aria-label="심평원 파일"
+            accept=".pdf,.csv,.txt,.tsv,application/pdf,text/csv,text/plain"
+            multiple
             hidden
             onChange={async (e) => {
-              const file = e.target.files?.[0];
+              const files = [...(e.target.files ?? [])];
               e.target.value = "";
+              const pdfs = files.filter((f) => /\.pdf$/i.test(f.name));
+              if (pdfs.length) return loadPdfs(pdfs);
+              const file = files[0];
               if (!file) return;
               const content = await file.text();
               setText(content);
@@ -327,6 +374,36 @@ export function DisclosureScreen({
             }}
           />
         </div>
+        {locked.length ? (
+          <form
+            className="flex flex-wrap items-center gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void loadPdfs(locked, password);
+            }}
+          >
+            <PasswordInput
+              aria-label="PDF 비밀번호"
+              placeholder="PDF 비밀번호"
+              className="w-56"
+              value={password}
+              onChange={setPassword}
+            />
+            <Button type="submit" size="lg" disabled={!password}>
+              열기
+            </Button>
+            <p className="text-caption1-r text-body w-full">
+              {locked[0]!.name} 은 비밀번호가 걸려 있어요. 비밀번호는 이
+              기기에서 파일을 여는 데만 쓰고 저장하지 않아요.
+            </p>
+          </form>
+        ) : null}
+        {pdfRows.length ? (
+          <p className="text-caption1-m text-body">
+            PDF 에서 {pdfRows.length}줄을 읽었어요. 파일을 더 불러오면 합쳐서
+            정리해요.
+          </p>
+        ) : null}
       </Card>
 
       {done && result && g ? (

@@ -195,3 +195,52 @@ beforeEach(() => {
   bookHook = renderHook(() => useBookState());
 });
 const readBook = (): Book => bookHook.result.current.book!;
+
+const pdf = vi.hoisted(() => ({ calls: [] as (string | undefined)[] }));
+vi.mock("./hiraPdf", () => {
+  class PdfPasswordError extends Error {}
+  const g = (text: string, x: number, y: number) =>
+    [...text].map((s, i) => ({ s, x: x + i * 5, y, w: 5, h: 10 }));
+  return {
+    PdfPasswordError,
+    readPdfPages: async (_file: File, password?: string) => {
+      pdf.calls.push(password);
+      if (password !== "pw") throw new PdfPasswordError();
+      return [
+        {
+          items: [
+            ...g("진료시작일", 20, 700),
+            ...g("병·의원(약국)", 100, 700),
+            ...g("주상병코드", 200, 700),
+            ...g("상병명", 280, 700),
+            ...g("2026-01-05", 20, 660),
+            ...g("테스트의원", 100, 660),
+            ...g("AI109", 200, 660),
+            ...g("고혈압", 280, 660),
+          ],
+        },
+      ];
+    },
+  };
+});
+
+describe("심평원 PDF 불러오기", () => {
+  it("비밀번호가 걸린 PDF 는 비밀번호를 물어 열고, 열고 나면 입력란을 치운다", async () => {
+    render(<DisclosureScreen plannerName="홍길동" />);
+    const file = new File(["%PDF"], "기록.pdf", { type: "application/pdf" });
+    await act(async () => {
+      fireEvent.change(screen.getByLabelText("심평원 파일"), {
+        target: { files: [file] },
+      });
+    });
+    const input = await screen.findByLabelText("PDF 비밀번호");
+    fireEvent.change(input, { target: { value: "pw" } });
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "열기" }));
+    });
+    expect(await screen.findByText(/PDF 에서 1줄을 읽었어요/)).toBeTruthy();
+    expect(screen.queryByLabelText("PDF 비밀번호")).toBeNull();
+    expect(screen.getByText("요약")).toBeTruthy();
+    expect(pdf.calls).toEqual([undefined, "pw"]);
+  });
+});
