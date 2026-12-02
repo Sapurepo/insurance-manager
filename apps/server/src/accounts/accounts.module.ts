@@ -1,0 +1,14 @@
+import { Module } from "@nestjs/common";
+import { AccountsService } from "./accounts.service.js";
+import { AdminController } from "./admin.controller.js";
+import { AuthController } from "./auth.controller.js";
+import { GoogleOAuth, GoogleOAuthClient } from "./google.js";
+
+@Module({
+  controllers: [AuthController, AdminController],
+  providers: [
+    AccountsService,
+    { provide: GoogleOAuth, useClass: GoogleOAuthClient },
+  ],
+})
+export class AccountsModule {}

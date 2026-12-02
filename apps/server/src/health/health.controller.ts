@@ -16,7 +16,11 @@ export class HealthController {
     try {
       await this.db.execute(sql`select 1`);
     } catch {
-      throw new ServiceUnavailableException({ status: "error", db: "down" });
+      throw new ServiceUnavailableException({
+        code: "SERVICE_UNAVAILABLE",
+        message: "DB 에 연결할 수 없어요.",
+        db: "down",
+      });
     }
     return { status: "ok", db: "up" };
   }
