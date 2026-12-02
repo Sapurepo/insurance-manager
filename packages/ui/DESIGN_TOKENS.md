@@ -41,12 +41,20 @@
 
 ## 컴포넌트
 
-| 컴포넌트            | 출처                                                      | 비고                                                                                     |
-| ------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `Button`            | 구노 SolidButton 규격(색·높이 48/40/32/28·round_3)        | variant: primary·primaryLine·white·gray·grayLine·coolGray·coolGrayLine·green·danger·navy |
-| `Input`             | 구노 GoonoTextField 규격(높이 40/48/56·round_4·포커스 링) | Rare UI 에 입력창 없음                                                                   |
-| `toast` / `Toaster` | Rare UI Toast                                             | `src/components/rare/`                                                                   |
-| `DeleteButton`      | Rare UI Delete Button                                     | 그 자리 확인(다이얼로그 없음). `label` 로 낭독 이름 지정                                 |
+| 컴포넌트                | 출처                                                      | 비고                                                                                                 |
+| ----------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `Button`                | 구노 SolidButton 규격(색·높이 48/40/32/28·round_3)        | variant: primary·primaryLine·white·gray·grayLine·coolGray·coolGrayLine·green·danger·navy             |
+| `Input`                 | 구노 GoonoTextField 규격(높이 40/48/56·round_4·포커스 링) | Rare UI 에 입력창 없음                                                                               |
+| `toast` / `Toaster`     | Rare UI Toast                                             | `src/components/rare/`                                                                               |
+| `DeleteButton`          | Rare UI Delete Button                                     | 그 자리 확인(다이얼로그 없음). `label` 로 낭독 이름 지정                                             |
+| `BounceSidebar`         | Rare UI Bounce Sidebar                                    | 세로 메뉴 + 튀어 이동하는 점. `items` 에 `href` 를 주면 링크. 점 색 `dotColor`(기본 primary)         |
+| `GooeyNav`              | Rare UI Gooey Nav                                         | 가로 탭 내비. `href` 가 현재 경로와 같으면 자동 선택. 크기 xs·sm·md·lg                               |
+| `NotificationBell`      | Rare UI Notification Bell                                 | `count` 가 늘면 종이 흔들림. 배지 색 red·orange·green·blue. `label` 로 낭독 이름 지정                |
+| `TaskList` / `TaskItem` | Rare UI Task List                                         | 체크하면 줄 긋고 아래로 내려감. 강조색 `accent`(기본 primary)                                        |
+| `AnimatedCounter`       | Rare UI Animated Counter                                  | 숫자 휠. 색·글자 크기는 부모(`className`)에서 받는다                                                 |
+| `FamilyDrawer`          | Rare UI Family Drawer                                     | 아래 서랍, 화면(`view`) 전환 시 높이 변형. 원본 지갑 데모 내용은 빼고 껍데기만. `title` 필수(낭독용) |
+| `RailToc`               | Rare UI Rail TOC                                          | 스크롤 따라 비행기가 움직이는 목차. `items[].id` 가 본문 제목의 id 와 같아야 한다                    |
+| `StepPlayer`            | Rare UI Step Player                                       | 단계 진행 막대 + 재생·일시정지. `duration` 은 ms                                                     |
 
 **Rare UI 를 가져올 때** — `src/components/rare/` 에 두고: 파일 머리에 저작권 고지 유지(라이선스 조건),
 고정색(`#hex`)을 위 토큰으로, `dark:` 변형 삭제(앱에 다크 모드 없음 — 남기면 OS 다크 모드에서 그 컴포넌트만 어두워짐),
