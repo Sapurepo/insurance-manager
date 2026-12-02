@@ -1,0 +1,40 @@
+# 디자인 토큰 — 구노 디자인 시스템 이식
+
+정본: 구노 디자인 시스템(goono-design-system@1.0.0)의 JS 토큰 `gds_service`·`gds_system`·`gds_theme`·`gds_typo`.
+값은 `src/styles/globals.css` 의 `@theme` 에 그대로 옮겼다. Tailwind 기본 팔레트·글자 크기·그림자·radius·breakpoint 는 지웠으므로
+아래 이름만 쓴다(임의 값 `text-[13px]`·`#hex` 도 쓰지 않는다).
+
+| 구노                                                                                                  | Tailwind 클래스                                                                                             |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `gds_service.primary_50~1000`, `green_*`, `cool_gray_*`, `gray_*`                                     | `bg-primary-600`, `text-green-700`, `border-cool-gray-200`, `bg-gray-100` …                                 |
+| `gds_system.danger_*`, `warning_*`, `success_*`                                                       | `bg-danger-50`, `text-warning-600`, `bg-success-500` …                                                      |
+| `gds_theme.primary` / `service_green` / `danger` / `success` / `warning`                              | `primary` / `secondary` / `danger`(=`destructive`) / `success` / `warning`                                  |
+| textcolor `title` / `text` / `cool_text` / `disabled` / `primary_light`                               | `text-title` / `text-body` / `text-cool-body` / `text-disabled` / `text-primary-light`                      |
+| `gds_typo.h1~h5`                                                                                      | `text-h1` … `text-h5`                                                                                       |
+| `gds_typo.b1_r` … `b4_b`, `ele1_m` … `ele3_b`, `caption1_r` … `caption2_b`                            | `text-b1-r` … `text-b4-b`, `text-ele1-m` … `text-ele3-b`, `text-caption1-r` … `text-caption2-b`             |
+| `shadow_1` · `shadow_2` · `shadow_3` · `shadow_4` · `shadow_5`                                        | `shadow-xs` · `shadow-sm` · `shadow-md` · `shadow-lg` · `shadow-xl`                                         |
+| `round_1` · `round_2` · `round_3` · `round_4` · `round_5` · `round_6`                                 | `rounded-xs` · `rounded-sm` · `rounded-md` · `rounded-lg` · `rounded-xl` · `rounded-2xl`                    |
+| `border_3`                                                                                            | `border border-border`                                                                                      |
+| `break_xs` · `sm` · `tablet` · `md` · `lg` · `xl`                                                     | `xs:` · `sm:` · `tablet:` · `md:` · `lg:` · `xl:` (min-width)                                               |
+| `max_content` · `max_content_lg` · `max_content_md` · `max_section_lg` · `max_wrap` · `sidebar_width` | `max-w-content` · `max-w-content-lg` · `max-w-content-md` · `max-w-section-lg` · `max-w-wrap` · `w-sidebar` |
+| `base_container`                                                                                      | `page-gutter` (apps/web)                                                                                    |
+| `dim_bg`                                                                                              | `bg-dim`                                                                                                    |
+
+## 원본과 다르게 옮긴 것
+
+- **굵기**: 구노는 `font_regular: 500` 이 Regular 파일, `font_medium: 600` 이 Medium 파일을 쓰도록 숫자를 한 칸씩 올려 매핑했다.
+  여기는 표준 Noto Sans KR 파일을 쓰므로 같은 모양이 나오게 regular 400 · medium 500 · bold 700 · light 300 으로 맞췄다.
+- **그림자·radius 이름**: 구노의 1~6 번호 대신 Tailwind 크기 이름에 값을 넣었다(shadcn 계열 컴포넌트를 그대로 쓰기 위해). 값은 원본 그대로.
+- **포커스 링**: 구노 원본에 값이 없어 `primary-500` 으로 정했다.
+
+## 옮기지 않은 것
+
+- 다크 모드 — 구노에 없음.
+- 모바일 제목 크기(`h1_mobile` 등) — 적용할 breakpoint 가 원본에 없음.
+- 버튼 높이·패딩(`btn_height_*` 등)과 50개 컴포넌트(MUI v4 기반) — 컴포넌트를 만들 때 필요한 것만 옮긴다.
+- `body { user-select: none }` — 고객 정보 복사가 필요한 업무 화면이라 제외.
+
+## 대비 주의
+
+- `secondary`(green-700 `#1cb56c`) 위 흰 글자는 대비 약 2.6:1 로 본문 기준(4.5:1)에 못 미친다. 원본 값이라 그대로 두고, 작은 글자에는 쓰지 않는다.
+- `warning`(`#ffb300`) 위에는 흰 글자 대신 `text-title` 을 쓴다.

@@ -22,9 +22,9 @@ const VARIANT: Record<
 > = {
   default: {
     icon: Info,
-    chip: "bg-neutral-100",
-    iconColor: "text-neutral-600",
-    bar: "bg-neutral-300",
+    chip: "bg-gray-100",
+    iconColor: "text-gray-600",
+    bar: "bg-gray-300",
   },
   success: {
     icon: Check,
@@ -81,7 +81,7 @@ function ToastItem({
         visible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
       )}
     >
-      <div className="relative z-10 flex items-center gap-3 rounded-2xl border border-[#ECEAF3] bg-white px-3.5 py-3 shadow-[0_12px_30px_rgba(20,18,28,0.12)]">
+      <div className="border-border relative z-10 flex items-center gap-3 rounded-2xl border bg-white px-3.5 py-3 shadow-md">
         <span
           className={cn(
             "flex size-7.5 shrink-0 items-center justify-center rounded-full",
@@ -90,14 +90,12 @@ function ToastItem({
         >
           <Icon className={cn("size-4", iconColor)} />
         </span>
-        <p className="flex-1 text-[13.5px] font-medium text-neutral-900">
-          {toast.message}
-        </p>
+        <p className="text-b4-m text-title flex-1">{toast.message}</p>
         <button
           type="button"
           aria-label="닫기"
           onClick={() => setLeaving(true)}
-          className="shrink-0 text-neutral-400 transition-colors hover:text-neutral-700"
+          className="shrink-0 text-gray-500 transition-colors hover:text-gray-700"
         >
           <X className="size-3.5" />
         </button>
