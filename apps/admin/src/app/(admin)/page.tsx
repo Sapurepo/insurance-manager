@@ -111,7 +111,7 @@ function SubscriberRow({ s }: { s: Subscriber }) {
         </span>
         <Button
           variant={blocked ? "grayLine" : "danger"}
-          size="sm"
+          size="md"
           onClick={() => setBlocked.mutate({ id: s.id, blocked: !blocked })}
         >
           {blocked ? "정지 해제" : "이용 정지"}

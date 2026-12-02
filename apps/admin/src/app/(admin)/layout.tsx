@@ -9,6 +9,7 @@ import { useMe } from "@/features/auth/hooks/useMe";
 
 const NAV = [
   { href: "/", label: "구독자" },
+  { href: "/uw-pack", label: "상품 자료" },
   { href: "/settings", label: "입금 안내 설정" },
 ];
 
@@ -47,7 +48,7 @@ export default function AdminLayout({
           <span className="text-b4-m text-body hidden sm:inline">
             {me.email}
           </span>
-          <Button variant="grayLine" size="sm" onClick={() => logout.mutate()}>
+          <Button variant="grayLine" size="md" onClick={() => logout.mutate()}>
             로그아웃
           </Button>
         </div>
