@@ -71,10 +71,12 @@ export function setWritable(canWrite: boolean) {
   writable = canWrite;
 }
 
-export function editBook(fn: (book: Book, now: string) => Book) {
-  if (!writable || !state.book || state.status !== "ready") return;
+/** 고쳤으면 true. 읽기 전용이거나 연결이 끊겨 못 고쳤으면 false. */
+export function editBook(fn: (book: Book, now: string) => Book): boolean {
+  if (!writable || !state.book || state.status !== "ready") return false;
   set({ book: fn(state.book, new Date().toISOString()), dirty: true });
   schedule(SAVE_DELAY_MS);
+  return true;
 }
 
 function schedule(delay: number) {

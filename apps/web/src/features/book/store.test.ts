@@ -1,7 +1,7 @@
 import { act, renderHook } from "@testing-library/react";
 
 import { type Book, emptyBook } from "./book";
-import { addCustomer } from "./actions";
+import { saveCustomer } from "./actions";
 import { DriveAuthError } from "./driveFiles";
 import {
   connectDrive,
@@ -78,7 +78,7 @@ async function connected(canWrite = true) {
 }
 
 const add = (name: string, id: string) =>
-  editBook((b, now) => addCustomer(b, name, now, id));
+  editBook((b, now) => saveCustomer(b, id, { name }, now));
 
 describe("장부 저장소", () => {
   it("고치면 1초 뒤 드라이브에 저장한다", async () => {
@@ -140,7 +140,12 @@ describe("장부 저장소", () => {
 
   it("드라이브에서 기록이 사라지는 저장이면 멈춘다", async () => {
     drive.text = JSON.stringify(
-      addCustomer(emptyBook(), "김가나", "2026-12-01T00:00:00Z", "a"),
+      saveCustomer(
+        emptyBook(),
+        "a",
+        { name: "김가나" },
+        "2026-12-01T00:00:00Z",
+      ),
     );
     drive.version = 1;
     const { result } = await connected();

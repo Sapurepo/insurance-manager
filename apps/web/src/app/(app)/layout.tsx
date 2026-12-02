@@ -1,12 +1,23 @@
 "use client";
 
-import { Button, cn } from "@insurance/ui";
+import {
+  BounceSidebar,
+  Button,
+  cn,
+  GooeyNav,
+  NotificationBell,
+} from "@insurance/ui";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 
 import { accessLabel, type AccessTone } from "@/features/auth/accessLabel";
 import { useBilling } from "@/features/auth/hooks/useBilling";
 import { useLogout } from "@/features/auth/hooks/useLogout";
 import { useMe } from "@/features/auth/hooks/useMe";
+import { BookGate, SaveStatus } from "@/features/book/components/bookGate";
+import { todayKst } from "@/features/book/dates";
+import { dueToday } from "@/features/book/dueToday";
+import { useBookState } from "@/features/book/store";
 
 const TONE: Record<AccessTone, string> = {
   info: "bg-primary-50 text-primary-700",
@@ -14,9 +25,25 @@ const TONE: Record<AccessTone, string> = {
   danger: "bg-danger-50 text-danger-600",
 };
 
+const NAV = [
+  { label: "오늘", href: "/" },
+  { label: "고객", href: "/customers" },
+  { label: "정보", href: "/settings/about" },
+];
+
+const navIndex = (pathname: string) =>
+  pathname.startsWith("/customers")
+    ? 1
+    : pathname.startsWith("/settings")
+      ? 2
+      : 0;
+
 export default function AppLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const router = useRouter();
   const { data: me } = useMe();
   const logout = useLogout();
+  const { book } = useBookState();
   const readOnly = me ? !me.access.canWrite : false;
   const { data: billing } = useBilling(readOnly);
 
@@ -25,14 +52,18 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   }
 
   const badge = accessLabel(me.access);
+  const dueCount = book ? dueToday(book, todayKst()).length : 0;
+  const active = navIndex(pathname);
+  const needsBook = active !== 2;
 
   return (
-    <div className="min-h-dvh bg-gray-50">
-      <header className="bg-white shadow-sm">
+    <div className="min-h-dvh bg-gray-50 pb-24 md:pb-0">
+      <header className="sticky top-0 z-40 bg-white shadow-sm">
         <div className="page-gutter flex h-16 items-center gap-3">
           <Link href="/" className="text-h5 text-title mr-auto">
             보험 고객 관리
           </Link>
+          <SaveStatus />
           <span
             className={cn(
               "text-ele3-b rounded-sm px-2 py-0.5",
@@ -41,15 +72,15 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           >
             {badge.text}
           </span>
-          <span className="text-b4-m text-body hidden sm:inline">
+          <NotificationBell
+            count={dueCount}
+            size={40}
+            label="오늘 연락할 고객"
+            onClick={() => router.push("/")}
+          />
+          <span className="text-b4-m text-body hidden lg:inline">
             {me.name ?? me.email}
           </span>
-          <Link
-            href="/settings/about"
-            className="text-b4-m text-body hover:text-title"
-          >
-            정보
-          </Link>
           <Button variant="grayLine" size="sm" onClick={() => logout.mutate()}>
             로그아웃
           </Button>
@@ -79,7 +110,26 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
       ) : null}
 
-      <main className="page-gutter py-10">{children}</main>
+      <div className="page-gutter flex gap-10 py-8">
+        <aside className="hidden w-40 shrink-0 md:block">
+          <div className="sticky top-24">
+            <BounceSidebar items={NAV} value={active} aria-label="주 메뉴" />
+          </div>
+        </aside>
+        <main className="min-w-0 flex-1">
+          {needsBook ? <BookGate me={me}>{children}</BookGate> : children}
+        </main>
+      </div>
+
+      <div className="fixed inset-x-0 bottom-4 z-40 flex justify-center md:hidden">
+        <GooeyNav
+          items={NAV}
+          value={active}
+          size="md"
+          aria-label="주 메뉴"
+          className="shadow-md"
+        />
+      </div>
     </div>
   );
 }

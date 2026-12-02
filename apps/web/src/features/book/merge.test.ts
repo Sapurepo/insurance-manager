@@ -4,6 +4,7 @@ import { assertNoLoss, DataLossError, mergeBooks } from "./merge";
 const customer = (id: string, name: string, updatedAt: string): Customer => ({
   id,
   name,
+  createdAt: updatedAt,
   updatedAt,
 });
 

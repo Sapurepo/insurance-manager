@@ -18,6 +18,7 @@ export function mergeBooks(local: Book, remote: Book): Book {
     customers: {},
     contracts: {},
     memos: {},
+    reminders: {},
     tombstones,
   };
   for (const c of COLLECTIONS) {

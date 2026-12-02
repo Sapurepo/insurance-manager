@@ -36,7 +36,7 @@ const withCustomer = (
   ...book,
   customers: {
     ...book.customers,
-    [id]: { id, name, updatedAt } satisfies Customer,
+    [id]: { id, name, createdAt: updatedAt, updatedAt } satisfies Customer,
   },
 });
 
