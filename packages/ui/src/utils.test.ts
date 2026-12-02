@@ -1,6 +1,9 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { describe, expect, it } from "vitest";
 
-import { cn } from "./utils";
+import { cn, TEXT_SIZES } from "./utils";
 
 describe("cn", () => {
   it("merges class names", () => {
@@ -13,5 +16,29 @@ describe("cn", () => {
 
   it("drops falsy values", () => {
     expect(cn("a", false, null, undefined, "b")).toBe("a b");
+  });
+});
+
+describe("cn — 구노 글자 크기 토큰", () => {
+  it("글자색과 글자 크기 토큰은 서로 지우지 않는다", () => {
+    expect(cn("bg-primary text-white", "text-ele1-m")).toBe(
+      "bg-primary text-white text-ele1-m",
+    );
+    expect(cn("text-ele3-b", "text-primary-700")).toBe(
+      "text-ele3-b text-primary-700",
+    );
+  });
+
+  it("같은 종류끼리는 나중 것이 이긴다", () => {
+    expect(cn("text-b2-r", "text-ele1-m")).toBe("text-ele1-m");
+    expect(cn("text-white", "text-primary")).toBe("text-primary");
+  });
+
+  it("globals.css 의 글자 크기 토큰과 목록이 같다(토큰을 추가하면 여기도)", () => {
+    const css = readFileSync(join(__dirname, "styles/globals.css"), "utf8");
+    const declared = [...css.matchAll(/--text-([a-z0-9-]+?):/g)]
+      .map((m) => m[1])
+      .filter((name) => !name!.includes("--"));
+    expect([...TEXT_SIZES].sort()).toEqual([...new Set(declared)].sort());
   });
 });
