@@ -1,4 +1,12 @@
-import { integer, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import {
+  integer,
+  jsonb,
+  pgTable,
+  serial,
+  text,
+  timestamp,
+  uuid,
+} from "drizzle-orm/pg-core";
 
 // 판매자 DB: 설계사 계정·세션·구독 입금·판매자 설정만 둔다. 고객 데이터는 여기 없다(BYOD).
 const ts = (name: string) => timestamp(name, { withTimezone: true });
@@ -43,4 +51,17 @@ export const settings = pgTable("settings", {
   contact: text("contact").notNull().default(""),
   monthlyPrice: integer("monthly_price").notNull().default(0),
   updatedAt: ts("updated_at").notNull().defaultNow(),
+});
+
+/** 가입 가능 상품 자료팩. 올릴 때마다 한 줄이 쌓이고, 앱은 가장 최근 것을 받는다. */
+export const uwPacks = pgTable("uw_packs", {
+  id: serial("id").primaryKey(),
+  /** 기준월 YYYY-MM */
+  month: text("month").notNull(),
+  title: text("title").notNull().default(""),
+  productCount: integer("product_count").notNull(),
+  /** 자료팩 JSON 전체(uw-pack/1) */
+  body: jsonb("body").notNull(),
+  uploadedBy: text("uploaded_by").notNull(),
+  uploadedAt: ts("uploaded_at").notNull(),
 });

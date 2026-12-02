@@ -5,9 +5,10 @@ import { HttpExceptionFilter } from "./common/httpExceptionFilter.js";
 import { ConfigModule } from "./config/config.module.js";
 import { DatabaseModule } from "./database/database.module.js";
 import { HealthController } from "./health/health.controller.js";
+import { UwPackModule } from "./uw/uwPack.module.js";
 
 @Module({
-  imports: [ConfigModule, DatabaseModule, AccountsModule],
+  imports: [ConfigModule, DatabaseModule, AccountsModule, UwPackModule],
   controllers: [HealthController],
   providers: [{ provide: APP_FILTER, useClass: HttpExceptionFilter }],
 })

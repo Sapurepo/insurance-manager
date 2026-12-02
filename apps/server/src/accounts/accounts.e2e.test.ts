@@ -1,91 +1,22 @@
-import "reflect-metadata";
 import { createHash } from "node:crypto";
-import { fileURLToPath } from "node:url";
-import { PGlite } from "@electric-sql/pglite";
 import type { INestApplication } from "@nestjs/common";
-import { Test } from "@nestjs/testing";
-import { drizzle } from "drizzle-orm/pglite";
-import { migrate } from "drizzle-orm/pglite/migrator";
+import type { PGlite } from "@electric-sql/pglite";
 import request from "supertest";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { AppModule } from "../app.module.js";
-import { ENV, type Env } from "../config/env.js";
-import { DB } from "../database/database.module.js";
-import * as schema from "../database/schema.js";
-import { GoogleOAuth, type GoogleIdentity } from "./google.js";
-
-const env: Env = {
-  PORT: 0,
-  DATABASE_URL: "postgres://test@localhost/test",
-  GOOGLE_CLIENT_ID: "client-id",
-  GOOGLE_CLIENT_SECRET: "client-secret",
-  WEB_ORIGIN: "http://web.test",
-  ADMIN_ORIGIN: "http://admin.test",
-  ADMIN_EMAILS: ["boss@example.com"],
-  TRIAL_DAYS: 3,
-  SESSION_DAYS: 14,
-  COOKIE_SECURE: false,
-};
-
-const PLANNER: GoogleIdentity = {
-  sub: "sub-planner",
-  email: "planner@example.com",
-  name: "설계사",
-};
-const BOSS: GoogleIdentity = {
-  sub: "sub-boss",
-  email: "boss@example.com",
-  name: "판매자",
-};
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { bootTestApp, BOSS, PLANNER } from "../testing/testApp.js";
 
 let app: INestApplication;
 let pg: PGlite;
-const google = { authUrl: vi.fn(), exchange: vi.fn() };
+let google: Awaited<ReturnType<typeof bootTestApp>>["google"];
+let login: Awaited<ReturnType<typeof bootTestApp>>["login"];
 
 beforeEach(async () => {
-  pg = new PGlite();
-  const db = drizzle({ client: pg, schema });
-  await migrate(db, {
-    migrationsFolder: fileURLToPath(new URL("../../drizzle", import.meta.url)),
-  });
-  // 운영 코드는 pg Pool 을 쓰고 종료 시 $client.end() 를 부른다. PGlite 는 close() 라 맞춰 준다.
-  Object.defineProperty(db, "$client", { value: { end: () => pg.close() } });
-
-  google.authUrl.mockImplementation(
-    ({ state, codeChallenge }: { state: string; codeChallenge: string }) =>
-      `https://google.test/auth?state=${state}&challenge=${codeChallenge}`,
-  );
-  google.exchange.mockReset();
-
-  const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
-    .overrideProvider(ENV)
-    .useValue(env)
-    .overrideProvider(DB)
-    .useValue(db)
-    .overrideProvider(GoogleOAuth)
-    .useValue(google)
-    .compile();
-  app = moduleRef.createNestApplication();
-  await app.init();
+  ({ app, pg, google, login } = await bootTestApp());
 });
 
 afterEach(async () => {
   await app.close();
 });
-
-/** 구글 로그인 왕복: start 가 준 state 로 callback 을 부른다. */
-async function login(
-  agent: ReturnType<typeof request.agent>,
-  appName: "web" | "admin",
-  who: GoogleIdentity,
-) {
-  const start = await agent
-    .get(`/auth/google/start?app=${appName}`)
-    .expect(302);
-  const state = new URL(start.headers.location!).searchParams.get("state");
-  google.exchange.mockResolvedValueOnce(who);
-  return agent.get(`/auth/google/callback?code=abc&state=${state}`);
-}
 
 describe("구글 로그인", () => {
   it("첫 로그인은 3일 체험으로 시작하고 앱으로 돌아간다", async () => {

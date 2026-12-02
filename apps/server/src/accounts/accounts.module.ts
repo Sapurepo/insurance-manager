@@ -10,5 +10,7 @@ import { GoogleOAuth, GoogleOAuthClient } from "./google.js";
     AccountsService,
     { provide: GoogleOAuth, useClass: GoogleOAuthClient },
   ],
+  // 다른 모듈의 가드(SessionGuard·AdminGuard)가 쓴다.
+  exports: [AccountsService],
 })
 export class AccountsModule {}
