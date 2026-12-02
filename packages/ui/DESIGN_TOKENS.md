@@ -66,6 +66,7 @@
 | `FamilyDrawer`          | Rare UI Family Drawer                                     | 아래 서랍, 화면(`view`) 전환 시 높이 변형. 원본 지갑 데모 내용은 빼고 껍데기만. `title` 필수(낭독용) |
 | `RailToc`               | Rare UI Rail TOC                                          | 스크롤 따라 비행기가 움직이는 목차. `items[].id` 가 본문 제목의 id 와 같아야 한다                    |
 | `StepPlayer`            | Rare UI Step Player                                       | 단계 진행 막대 + 재생·일시정지. `duration` 은 ms                                                     |
+| `PasswordInput`         | Rare UI Password Input                                    | 눈 버튼으로 보기/숨기기. `onChange` 는 문자열. 높이 40px, 강도 표시 `strength` 는 기본 끔            |
 
 **Rare UI 를 가져올 때** — `src/components/rare/` 에 두고: 파일 머리에 저작권 고지 유지(라이선스 조건),
 고정색(`#hex`)을 위 토큰으로, `dark:` 변형 삭제(앱에 다크 모드 없음 — 남기면 OS 다크 모드에서 그 컴포넌트만 어두워짐),

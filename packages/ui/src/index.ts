@@ -34,6 +34,11 @@ export {
   type NotificationBellProps,
 } from "./components/rare/notificationBell";
 export {
+  PasswordInput,
+  passwordStrength,
+  type PasswordInputProps,
+} from "./components/rare/passwordInput";
+export {
   RailToc,
   type RailTocItem,
   type RailTocProps,
