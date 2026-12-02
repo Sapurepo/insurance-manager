@@ -1,0 +1,31 @@
+import { cva, type VariantProps } from "class-variance-authority";
+import type { ComponentProps } from "react";
+
+import { cn } from "../utils";
+
+// 규격 출처: 구노 GoonoTextField — 모서리 round_4, 높이 40/48/56, 포커스 primary 테두리 + 3px primary_100.
+const inputVariants = cva(
+  "text-b2-r text-body w-full rounded-lg border border-gray-300 bg-white px-4 transition-[border-color,box-shadow] duration-200 outline-none placeholder:text-gray-500 hover:border-gray-500 focus:border-primary focus:shadow-[0_0_0_3px_var(--color-primary-100)] disabled:bg-gray-200 aria-invalid:border-danger",
+  {
+    variants: {
+      size: { sm: "h-10", md: "h-12", lg: "h-14" },
+    },
+    defaultVariants: { size: "sm" },
+  },
+);
+
+function Input({
+  className,
+  size,
+  ...props
+}: Omit<ComponentProps<"input">, "size"> & VariantProps<typeof inputVariants>) {
+  return (
+    <input
+      data-slot="input"
+      className={cn(inputVariants({ size, className }))}
+      {...props}
+    />
+  );
+}
+
+export { Input, inputVariants };

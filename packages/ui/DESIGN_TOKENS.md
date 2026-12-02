@@ -38,3 +38,16 @@
 
 - `secondary`(green-700 `#1cb56c`) 위 흰 글자는 대비 약 2.6:1 로 본문 기준(4.5:1)에 못 미친다. 원본 값이라 그대로 두고, 작은 글자에는 쓰지 않는다.
 - `warning`(`#ffb300`) 위에는 흰 글자 대신 `text-title` 을 쓴다.
+
+## 컴포넌트
+
+| 컴포넌트            | 출처                                                      | 비고                                                                                     |
+| ------------------- | --------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `Button`            | 구노 SolidButton 규격(색·높이 48/40/32/28·round_3)        | variant: primary·primaryLine·white·gray·grayLine·coolGray·coolGrayLine·green·danger·navy |
+| `Input`             | 구노 GoonoTextField 규격(높이 40/48/56·round_4·포커스 링) | Rare UI 에 입력창 없음                                                                   |
+| `toast` / `Toaster` | Rare UI Toast                                             | `src/components/rare/`                                                                   |
+| `DeleteButton`      | Rare UI Delete Button                                     | 그 자리 확인(다이얼로그 없음). `label` 로 낭독 이름 지정                                 |
+
+**Rare UI 를 가져올 때** — `src/components/rare/` 에 두고: 파일 머리에 저작권 고지 유지(라이선스 조건),
+고정색(`#hex`)을 위 토큰으로, `dark:` 변형 삭제(앱에 다크 모드 없음 — 남기면 OS 다크 모드에서 그 컴포넌트만 어두워짐),
+영어 접근성 라벨을 한국어로. 라이선스 전문: `src/components/rare/LICENSE`. 앱 출처 표시: 설계사 앱 `/settings/about`.
