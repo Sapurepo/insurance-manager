@@ -21,10 +21,20 @@
 ## 구현 단계
 
 1. **기반** — 모노레포, `apps/server` 골격·`/health`, 로컬 Postgres, 품질 게이트 ✅
-2. **인증·구독** — 구글 로그인, BFF 세션, 3일 체험, 구독 상태(만료 = 읽기 전용), 판매자 앱 `apps/admin`
+2. **인증·구독** — 구글 로그인(PKCE), DB 세션 쿠키, 3일 체험, 계좌이체 입금 확인·되돌리기·정지, 판매자 앱 `apps/admin` ✅
 3. **BYOD 저장소** — Drive 연결, 데이터 스키마, 동기화·충돌 방지·줄어듦 방지·백업 버전, 로컬 캐시
 4. **핵심 업무 화면** — 고객·계약, 보장분석, 리모델링 비교, 오늘 연락할 고객, 보맵 가져오기
 5. **도메인 엔진** (`packages/domain`) — 고지의무 엔진, 심평원 PDF 파서, 가입 가능 상품 매칭, 상담 순서
 6. **공유 링크** — E2E 암호화 스냅샷, 고객 화면, 제안서 PDF, 열람 기록
 7. **지식 DB·부가 기능** — KCD·담보 사전·수술 매칭·청구 서류, 상품 자료팩 배포, Gemini 제안서 분석
 8. **배포** — Cloud Run(web·admin·server), Cloud SQL, GCS, Secret Manager, Cloudflare, CI
+
+## 2단계 메모 — 인증·구독
+
+- **서버는 Drive 권한을 받지 않는다.** 로그인은 `openid email profile` 만. Drive(`drive.file`)는 3단계에서 브라우저가 따로 받는다.
+- 흐름: 앱 `/api/auth/google/start?app=web|admin` → 구글 → 앱 `/api/auth/google/callback` → BFF → 서버가 세션 쿠키(`sid`, httpOnly) 발급.
+  돌아갈 주소는 요청 값이 아니라 `WEB_ORIGIN`/`ADMIN_ORIGIN` 중 하나로만 정한다.
+- 세션은 DB 에 SHA-256 해시만 저장. 정지하면 그 설계사의 세션을 지워 즉시 반영.
+- 이용 기한 = 되돌리지 않은 입금을 확인 순서대로 이어 붙인 값(체험 중 입금은 체험 종료일 뒤부터). 저장하지 않고 매번 계산 — `apps/server/src/accounts/access.ts`.
+- 판매자 = `ADMIN_EMAILS` 의 구글 계정. 매 요청마다 다시 확인.
+- 만료·정지는 읽기 전용 표시만 있다. 서버의 쓰기 API 거절은 쓰기 API 가 생기는 단계(공유 링크 발급 등)에서 `access.canWrite` 로 막는다.
