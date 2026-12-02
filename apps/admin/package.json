@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@insurance/api": "workspace:*",
+    "@insurance/domain": "workspace:*",
     "@insurance/types": "workspace:*",
     "@insurance/ui": "workspace:*",
     "@tanstack/react-query": "^5",
