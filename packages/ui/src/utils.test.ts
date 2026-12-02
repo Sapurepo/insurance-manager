@@ -42,3 +42,15 @@ describe("cn — 구노 글자 크기 토큰", () => {
     expect([...TEXT_SIZES].sort()).toEqual([...new Set(declared)].sort());
   });
 });
+
+describe("buttonVariants", () => {
+  it("테두리 있는 변형에서 기본 투명 테두리가 남지 않는다(링크에 입혀도 테두리가 보임)", async () => {
+    const { buttonVariants } = await import("./components/button");
+    const cls = buttonVariants({ variant: "grayLine", size: "md" });
+    expect(cls).toContain("border-gray-300");
+    expect(cls).not.toContain("border-transparent");
+    expect(buttonVariants({ variant: "primary" })).toContain(
+      "border-transparent",
+    );
+  });
+});

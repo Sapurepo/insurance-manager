@@ -2,7 +2,7 @@
  * Rare UI — Task List (https://rareui.com)
  * Copyright (c) 2026 Swami Malode. MIT + Commons Clause + Attribution — ./LICENSE
  *
- * 바꾼 것: 색·글꼴을 구노 토큰으로(강조 기본색 primary), dark: 변형 제거(앱에 다크 모드 없음),
+ * 바꾼 것: 한 줄 말줄임 옵션(truncate) 추가, 색·글꼴을 구노 토큰으로(강조 기본색 primary), dark: 변형 제거(앱에 다크 모드 없음),
  * 낭독 문구 한국어, 강조색 fill 을 style 로(var() 는 SVG 속성에서 안 먹음).
  */
 "use client";
@@ -158,18 +158,20 @@ function TaskLabel({
   label,
   struck,
   size,
+  truncate,
   onStruck,
 }: {
   label: string;
   struck: boolean;
   size: TaskSize;
+  truncate?: boolean;
   onStruck: () => void;
 }) {
   const timing = useTiming();
   const { text, line } = SIZES[size];
 
   return (
-    <span className="min-w-0 flex-1">
+    <span className={cn("min-w-0 flex-1", truncate && "truncate")}>
       <motion.span
         style={STRIKE_STYLE}
         className={cn(
@@ -197,6 +199,8 @@ export type TaskItemProps = Omit<
   defaultChecked?: boolean;
   size?: TaskSize;
   accent?: string;
+  /** 긴 글을 한 줄로 두고 넘치면 말줄임(…). 목록에서 줄 높이를 맞출 때 쓴다. */
+  truncate?: boolean;
   onCheckedChange?: (checked: boolean) => void;
   onSettled?: () => void;
   onReverted?: () => void;
@@ -208,6 +212,7 @@ export function TaskItem({
   defaultChecked = false,
   size = "md",
   accent = "var(--color-primary)",
+  truncate,
   onCheckedChange,
   onSettled,
   onReverted,
@@ -282,6 +287,7 @@ export function TaskItem({
         label={label}
         struck={STRUCK.includes(stage)}
         size={size}
+        truncate={truncate}
         onStruck={onStruck}
       />
     </motion.button>

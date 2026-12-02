@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils";
 
 // 규격 출처: 구노 SolidButton(gds_buttons) — 모서리 round_3, 높이 48/40/32/28, 비활성 gray_2 배경.
-const buttonVariants = cva(
+const variants = cva(
   "inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-transparent transition-[background-color,color,border-color] duration-250 outline-none select-none focus-visible:ring-3 focus-visible:ring-primary-100 disabled:pointer-events-none disabled:border-gray-500 disabled:bg-gray-200 disabled:text-gray-500 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
@@ -40,16 +40,26 @@ const buttonVariants = cva(
   },
 );
 
+type ButtonVariantProps = VariantProps<typeof variants>;
+
+/**
+ * 버튼 모양 클래스. 링크(<a>, next/link)에 버튼 모양을 입힐 때도 이 함수를 쓴다.
+ * 클래스 충돌 정리(cn)를 여기서 거친다 — 거치지 않으면 기본 `border-transparent` 가 변형의 테두리 색을 덮어
+ * 테두리 있는 변형(grayLine 등)의 테두리가 보이지 않는다.
+ */
+const buttonVariants = (props?: Parameters<typeof variants>[0]) =>
+  cn(variants(props));
+
 function Button({
   className,
   variant,
   size,
   ...props
-}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+}: ButtonPrimitive.Props & ButtonVariantProps) {
   return (
     <ButtonPrimitive
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={buttonVariants({ variant, size, className })}
       {...props}
     />
   );

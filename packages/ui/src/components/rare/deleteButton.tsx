@@ -3,7 +3,7 @@
  * Copyright (c) 2026 Swami Malode. MIT + Commons Clause + Attribution — ./LICENSE
  *
  * 바꾼 것: 색을 구노 토큰으로(고정색 제거), dark: 변형 제거(앱에 다크 모드 없음),
- * 접근성 라벨 한국어 + label 로 바꿀 수 있게(예: "입금 되돌리기").
+ * 접근성 라벨 한국어 + label 로 바꿀 수 있게(예: "입금 되돌리기"), 크기를 48px → 32px 로(앱의 줄 안 버튼 규격).
  */
 "use client";
 
@@ -27,8 +27,9 @@ const WALL_TOP = 6;
 const WALL_TOP_OPEN = 13.5;
 const WALL_BASE = 20;
 
-const TILE = 48;
-const PANEL = 84;
+// 줄 안 동작 버튼 규격(32px)에 맞춰 원본(48px)을 줄였다 — DESIGN_TOKENS.md "버튼 크기".
+const TILE = 32;
+const PANEL = 60;
 const HOLD = { deleted: 1400, kept: 600 };
 
 const EASE = [0.32, 0.72, 0, 1] as const;
@@ -59,7 +60,7 @@ const ACCENT = { stroke: "var(--color-danger)" };
 const LIFT =
   "shadow-[0_0.5px_1px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.08),inset_0_0.5px_0_rgba(255,255,255,0.9)]";
 
-const CIRCLE = `grid h-7 w-7 place-items-center rounded-full transition-colors duration-200 hover:bg-white ${FOCUS} ${SURFACE} ${LIFT}`;
+const CIRCLE = `grid h-[22px] w-[22px] place-items-center rounded-full transition-colors duration-200 hover:bg-white ${FOCUS} ${SURFACE} ${LIFT}`;
 
 const ICON = {
   viewBox: "0 0 24 24",
@@ -103,8 +104,8 @@ function Circle({
       >
         <svg
           {...ICON}
-          width="14"
-          height="14"
+          width="11"
+          height="11"
           stroke="currentColor"
           strokeWidth="3.5"
         >
@@ -179,7 +180,12 @@ export function DeleteButton({
       data-slot="delete-button"
       data-state={open ? "open" : "closed"}
       data-status={status}
-      className={cn("relative h-12 rounded-2xl", SURFACE, GLYPH, className)}
+      className={cn(
+        "relative h-8 shrink-0 rounded-md",
+        SURFACE,
+        GLYPH,
+        className,
+      )}
       animate={{ width: open ? TILE + PANEL : TILE }}
       transition={timing(WIDTH)}
       onKeyDown={(event) => {
@@ -200,7 +206,7 @@ export function DeleteButton({
         whileTap={reduced ? undefined : { scale: 0.94 }}
         transition={TAP}
         className={cn(
-          "relative z-10 grid h-12 w-12 place-items-center rounded-2xl",
+          "relative z-10 grid h-8 w-8 place-items-center rounded-md",
           FOCUS,
         )}
       >
@@ -209,8 +215,8 @@ export function DeleteButton({
             <motion.svg
               key="done"
               {...ICON}
-              width="20"
-              height="20"
+              width="16"
+              height="16"
               style={ACCENT}
               strokeWidth="2.5"
               initial={{ opacity: 0, scale: 0.6 }}
@@ -229,8 +235,8 @@ export function DeleteButton({
             <motion.svg
               key="bin"
               {...ICON}
-              width="20"
-              height="20"
+              width="16"
+              height="16"
               stroke="currentColor"
               strokeWidth="2"
               className="overflow-visible"
@@ -268,7 +274,7 @@ export function DeleteButton({
             key="panel"
             style={{ width: PANEL }}
             className={cn(
-              "absolute inset-y-0 right-0 flex items-center justify-center gap-2 rounded-2xl",
+              "absolute inset-y-0 right-0 flex items-center justify-center gap-1.5 rounded-md",
               RECESS,
             )}
             variants={reduced ? undefined : panelMotion}
