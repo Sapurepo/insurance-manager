@@ -1,0 +1,91 @@
+import { type UwPack, uwPackSchema } from "./pack";
+
+/** 화면 확인용 예시 자료 — 보험사·상품·보험료 모두 가상이다. 실제 상품표를 올리면 대체된다. */
+export function samplePack(month: string): UwPack {
+  const price = (monthly: number) => ({
+    monthly,
+    basis: "40세 남 20년납(가상)",
+  });
+  return uwPackSchema.parse({
+    schema: "uw-pack/1",
+    month,
+    title: "예시 상품표",
+    source: "가상 자료",
+    sample: true,
+    products: [
+      {
+        insurer: "가상손해보험",
+        name: "가상 종합건강보험",
+        family: "종합건강",
+        renewal: "비갱신형",
+        uw: "일반",
+        ageMin: 15,
+        ageMax: 70,
+        coverages: [
+          "일반암 진단비=3000",
+          "뇌혈관질환 진단비=1000",
+          "질병 수술비=30",
+        ],
+        price: price(72_000),
+      },
+      {
+        insurer: "가상손해보험",
+        name: "가상 간편건강보험 325",
+        family: "종합건강",
+        renewal: "갱신형",
+        uw: "간편 3.2.5",
+        ageMin: 30,
+        ageMax: 80,
+        coverages: ["일반암 진단비=2000", "질병 수술비=20"],
+        price: price(96_000),
+      },
+      {
+        insurer: "가상손해보험",
+        name: "가상 간편건강보험 355",
+        family: "종합건강",
+        renewal: "갱신형",
+        uw: "간편 3.5.5",
+        ageMin: 30,
+        ageMax: 80,
+        coverages: ["일반암 진단비=2000", "질병 수술비=20"],
+        price: price(88_000),
+      },
+      {
+        insurer: "가상생명보험",
+        name: "가상 간편암보험 3105",
+        family: "암",
+        renewal: "비갱신형",
+        uw: "간편 3.10.5",
+        ageMin: 20,
+        ageMax: 75,
+        coverages: ["일반암 진단비=5000", "항암 방사선 약물 치료비=1000"],
+        price: price(64_000),
+      },
+      {
+        insurer: "가상생명보험",
+        name: "가상 유병자 건강보험(고혈압·당뇨)",
+        family: "종합건강",
+        renewal: "갱신형",
+        uw: "간편 3.5.5",
+        allow: "고혈압,당뇨병",
+        ageMin: 40,
+        ageMax: 85,
+        coverages: ["일반암 진단비=1000", "질병 입원일당=3"],
+        price: price(118_000),
+        note: "고혈압·당뇨병만 있는 진료는 판정에서 빼요.",
+      },
+      {
+        insurer: "가상화재보험",
+        name: "가상 여성건강보험",
+        family: "여성",
+        renewal: "비갱신형",
+        uw: "건강고지 5년",
+        gender: "F",
+        ageMin: 20,
+        ageMax: 65,
+        coverages: ["유방암 진단비=3000", "여성 수술비=50"],
+        price: price(58_000),
+      },
+    ],
+  });
+}

@@ -14,6 +14,10 @@
     "./uw": {
       "types": "./src/uw/index.ts",
       "default": "./src/uw/index.ts"
+    },
+    "./tabular": {
+      "types": "./src/tabular.ts",
+      "default": "./src/tabular.ts"
     }
   },
   "scripts": {
