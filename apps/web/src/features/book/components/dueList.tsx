@@ -4,7 +4,7 @@ import { Button, TaskItem, toast } from "@insurance/ui";
 import Link from "next/link";
 
 import { markHandled } from "../actions";
-import { todayKst } from "../dates";
+import { todayKst } from "@insurance/domain/dates";
 import { DUE_LABEL, type DueItem, dueMessage, dueToday } from "../dueToday";
 import { edit, useBook } from "../useBook";
 

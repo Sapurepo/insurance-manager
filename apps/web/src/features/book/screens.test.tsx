@@ -6,7 +6,7 @@ import CustomersPage from "@/app/(app)/customers/page";
 import DashboardPage from "@/app/(app)/page";
 import { saveContract, saveCustomer } from "./actions";
 import { type Book, emptyBook } from "./book";
-import { todayKst } from "./dates";
+import { todayKst } from "@insurance/domain/dates";
 import { connectDrive, resetBookStore, setWritable } from "./store";
 import type { BookFile } from "./sync";
 
@@ -161,6 +161,77 @@ describe("화면 스모크", () => {
     });
     expect(screen.queryByText("김가나")).not.toBeInTheDocument();
     expect(screen.getByText("이다라")).toBeInTheDocument();
+  });
+
+  it("엑셀 가져오기 — 붙여넣은 표가 고객·계약으로 들어오고 결과와 건너뛴 행을 알려 준다", () => {
+    render(<CustomersPage />);
+    fireEvent.click(screen.getByRole("button", { name: "자료 가져오기" }));
+    fireEvent.change(screen.getByLabelText("엑셀에서 복사한 내용"), {
+      target: {
+        value: [
+          "고객명\t생년월일\t보험사\t상품명\t월보험료\t담보명\t가입금액",
+          "박마바\t1990-01-02\t가상화재\t가상 운전자보험\t30000\t자동차사고 벌금\t2000만원",
+          "\t\t가상화재\t이름 없는 행\t\t\t",
+        ].join("\n"),
+      },
+    });
+    fireEvent.click(
+      screen.getByRole("button", { name: "붙여넣은 내용 가져오기" }),
+    );
+    expect(
+      screen.getByText("고객 1명 · 계약 1건 · 담보 1개"),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/3행 — 고객명이 비어 있어요/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "확인" }));
+    expect(
+      screen.getByRole("heading", { name: "고객 3명" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("박마바")).toBeInTheDocument();
+  });
+
+  it("보맵 가져오기 — 보맵 파일(.json)을 올리면 고객·계약이 들어온다", async () => {
+    render(<CustomersPage />);
+    fireEvent.click(screen.getByRole("button", { name: "자료 가져오기" }));
+    const bomapp = {
+      source: "bomapp-planner",
+      version: 1,
+      customers: [
+        {
+          memberId: 9,
+          name: "최사아",
+          birthDate: "1979-05-06",
+          gender: "F",
+          policies: [
+            {
+              insuranceId: 501,
+              insurerName: "가상손보",
+              productName: "가상 종합보험",
+              insuranceStatus: "정상",
+              monthlyPaymentAmount: 45000,
+              riders: [
+                {
+                  name: "상해 사망",
+                  joinAmount: 100000000,
+                  contractStatus: "정상",
+                  isMyContract: true,
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+    const file = new File([JSON.stringify(bomapp)], "bomapp.json", {
+      type: "application/json",
+    });
+    fireEvent.change(screen.getByLabelText("보맵 내보내기 파일"), {
+      target: { files: [file] },
+    });
+    expect(
+      await screen.findByText("고객 1명 · 계약 1건 · 담보 1개"),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "확인" }));
+    expect(screen.getByText("최사아")).toBeInTheDocument();
   });
 
   it("고객 상세 — 보장분석 합계와 리모델링 비교(가입 예정 반영)가 계산돼 보인다", () => {

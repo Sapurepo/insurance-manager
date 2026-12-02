@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@insurance/api": "workspace:*",
+    "@insurance/domain": "workspace:*",
     "@insurance/types": "workspace:*",
     "@insurance/ui": "workspace:*",
     "@tanstack/react-query": "^5",
@@ -20,6 +21,7 @@
     "next": "^16.2.6",
     "react": "^19",
     "react-dom": "^19",
+    "read-excel-file": "^9.3.20",
     "zod": "^4.6.7"
   },
   "devDependencies": {

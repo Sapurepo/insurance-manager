@@ -1,5 +1,5 @@
 import type { Book, Contract, Customer } from "./book";
-import { addMonths, diffDays, nextAnnual } from "./dates";
+import { addMonths, diffDays, nextAnnual } from "@insurance/domain/dates";
 
 // 오늘 연락할 고객 — 계약일·생일 기준 신호. (링크 미열람·재열람 신호는 고객 링크 단계에서 더한다.)
 export type DueKind =

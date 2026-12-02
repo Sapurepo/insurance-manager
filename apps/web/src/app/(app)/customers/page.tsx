@@ -1,20 +1,20 @@
 "use client";
 
-import { Button, Input, toast } from "@insurance/ui";
+import { Button, Input } from "@insurance/ui";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 import { contractsOf, formatWon, premiumOf } from "@/features/book/analysis";
-import { importBomapp } from "@/features/book/bomappImport";
 import { CustomerDrawer } from "@/features/book/components/customerForm";
-import { ageOn, todayKst } from "@/features/book/dates";
-import { edit, useBook } from "@/features/book/useBook";
+import { ImportDrawer } from "@/features/book/components/importDrawer";
+import { ageOn, todayKst } from "@insurance/domain/dates";
+import { useBook } from "@/features/book/useBook";
 
 export default function CustomersPage() {
   const book = useBook();
   const [query, setQuery] = useState("");
   const [adding, setAdding] = useState(false);
-  const fileRef = useRef<HTMLInputElement>(null);
+  const [importing, setImporting] = useState(false);
   const today = todayKst();
 
   const customers = Object.values(book.customers)
@@ -25,24 +25,6 @@ export default function CustomersPage() {
         c.phone?.includes(query.trim()),
     )
     .sort((a, b) => a.name.localeCompare(b.name, "ko"));
-
-  // 보맵 파일은 이 기기에서만 읽는다(서버로 보내지 않음).
-  const onFile = async (file: File) => {
-    try {
-      const json: unknown = JSON.parse(await file.text());
-      const { summary } = importBomapp(book, json, new Date().toISOString());
-      edit((b, now) => importBomapp(b, json, now).book);
-      toast.success(
-        `보맵에서 고객 ${summary.customers}명 · 계약 ${summary.contracts}건을 가져왔어요.`,
-      );
-    } catch (e) {
-      toast.error(
-        e instanceof Error && !(e instanceof SyntaxError)
-          ? e.message
-          : "파일을 읽지 못했어요.",
-      );
-    }
-  };
 
   return (
     <div className="flex flex-col gap-4">
@@ -58,34 +40,19 @@ export default function CustomersPage() {
           onChange={(e) => setQuery(e.target.value)}
           className="w-48"
         />
-        <Button
-          variant="grayLine"
-          size="lg"
-          onClick={() => fileRef.current?.click()}
-        >
-          보맵 가져오기
+        <Button variant="grayLine" size="lg" onClick={() => setImporting(true)}>
+          자료 가져오기
         </Button>
         <Button size="lg" onClick={() => setAdding(true)}>
           고객 추가
         </Button>
-        <input
-          ref={fileRef}
-          type="file"
-          accept="application/json,.json"
-          hidden
-          onChange={(e) => {
-            const file = e.target.files?.[0];
-            if (file) void onFile(file);
-            e.target.value = "";
-          }}
-        />
       </div>
 
       {customers.length === 0 ? (
         <p className="text-b3-r text-disabled rounded-2xl bg-white p-6 shadow-xs">
           {query
             ? "찾는 고객이 없어요."
-            : "아직 고객이 없어요. 고객을 추가하거나 보맵 파일을 가져오세요."}
+            : "아직 고객이 없어요. 고객을 추가하거나 엑셀·보맵 자료를 가져오세요."}
         </p>
       ) : (
         <ul className="flex flex-col divide-y divide-gray-200 rounded-2xl bg-white shadow-xs">
@@ -115,6 +82,7 @@ export default function CustomersPage() {
       )}
 
       <CustomerDrawer open={adding} onOpenChange={setAdding} />
+      <ImportDrawer open={importing} onOpenChange={setImporting} />
     </div>
   );
 }

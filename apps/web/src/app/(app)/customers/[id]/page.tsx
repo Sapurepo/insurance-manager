@@ -30,7 +30,7 @@ import type { Contract, ContractStatus } from "@/features/book/book";
 import { ContractDrawer } from "@/features/book/components/contractDrawer";
 import { CustomerDrawer } from "@/features/book/components/customerForm";
 import { COVERAGE_CATEGORIES } from "@/features/book/coverageCategory";
-import { ageOn, insuranceAge, todayKst } from "@/features/book/dates";
+import { ageOn, insuranceAge, todayKst } from "@insurance/domain/dates";
 import { edit, newId, useBook } from "@/features/book/useBook";
 
 const SECTIONS = [

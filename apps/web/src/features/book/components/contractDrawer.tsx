@@ -100,7 +100,7 @@ export function ContractDrawer({
   }
   const onDone = () => onOpenChange(false);
 
-  // 설계사가 넣거나 고친 담보는 edited 로 표시해, 보맵을 다시 가져와도 덮어쓰지 않게 한다.
+  // 설계사가 넣거나 고친 담보는 edited 로 표시해, 자료(엑셀·보맵)를 다시 가져와도 덮어쓰지 않게 한다.
   const addCoverage = () => {
     if (!draft.name.trim()) return;
     const coverage: Coverage = {

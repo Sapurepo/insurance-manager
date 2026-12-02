@@ -15,7 +15,7 @@ import { useBilling } from "@/features/auth/hooks/useBilling";
 import { useLogout } from "@/features/auth/hooks/useLogout";
 import { useMe } from "@/features/auth/hooks/useMe";
 import { BookGate, SaveStatus } from "@/features/book/components/bookGate";
-import { todayKst } from "@/features/book/dates";
+import { todayKst } from "@insurance/domain/dates";
 import { dueToday } from "@/features/book/dueToday";
 import { useBookState } from "@/features/book/store";
 

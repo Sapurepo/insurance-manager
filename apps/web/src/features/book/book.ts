@@ -46,7 +46,7 @@ export interface Coverage {
   category?: CoverageCategory;
   /** 있으면 가입금액 대신 이 줄들을 각 분야에 더한다. */
   details?: CoverageDetail[];
-  /** 설계사가 직접 넣거나 고친 담보 — 보맵을 다시 가져와도 덮어쓰지 않는다. */
+  /** 설계사가 직접 넣거나 고친 담보 — 자료(엑셀·보맵)를 다시 가져와도 덮어쓰지 않는다. */
   edited?: boolean;
 }
 
@@ -68,9 +68,9 @@ export interface Contract extends Rec {
   /** 리모델링 비교에서 유지 중인 계약을 해지로 볼지. 없으면 유지. */
   remodel?: "해지";
   coverages: Coverage[];
-  /** 설계사가 지운 담보 이름 — 보맵을 다시 가져와도 되살리지 않는다. */
+  /** 설계사가 지운 담보 이름 — 자료(엑셀·보맵)를 다시 가져와도 되살리지 않는다. */
   removedCoverages?: string[];
-  /** 가져온 곳(보맵 등)과 그쪽 id — 다시 가져올 때 같은 계약을 덮어쓴다. */
+  /** 가져온 곳("sheet" = 엑셀 자료, "bomapp" = 보맵). 있으면 지운 담보 이름을 적어 두어 다시 가져올 때 되살리지 않는다. */
   source?: string;
 }
 
