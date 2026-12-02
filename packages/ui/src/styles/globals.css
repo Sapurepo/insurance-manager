@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@source "../components";
+
+@theme {
+  --font-sans:
+    var(--font-noto-sans-kr), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-primary-50: oklch(0.9672 0.018 296.64);
+  --color-primary-100: oklch(0.9234 0.037 297.53);
+  --color-primary-200: oklch(0.8578 0.066 296.69);
+  --color-primary-400: oklch(0.6936 0.133 291.52);
+  --color-primary-600: oklch(0.5417 0.179 288.03);
+  --color-primary-800: oklch(0.4116 0.157 287.44);
+  --color-primary-900: oklch(0.3097 0.125 285.53);
+
+  --color-secondary-50: oklch(0.9708 0.014 28.01);
+  --color-secondary-100: oklch(0.9156 0.043 28.51);
+  --color-secondary-200: oklch(0.8394 0.089 30.17);
+  --color-secondary-400: oklch(0.7157 0.145 30.74);
+  --color-secondary-600: oklch(0.6579 0.166 31.59);
+  --color-secondary-800: oklch(0.5075 0.144 31.48);
+  --color-secondary-900: oklch(0.3705 0.109 30.49);
+
+  --color-neutral-10: oklch(0.994 0 0);
+  --color-neutral-50: oklch(0.9854 0.001 286.38);
+  --color-neutral-100: oklch(0.9543 0.007 295.45);
+  --color-neutral-200: oklch(0.8959 0.014 295.3);
+  --color-neutral-400: oklch(0.6812 0.035 293.09);
+  --color-neutral-600: oklch(0.5038 0.046 290.98);
+  --color-neutral-800: oklch(0.3593 0.052 291.22);
+  --color-neutral-900: oklch(0.236 0.047 289.62);
+
+  /* Base */
+  --color-background: oklch(1 0 0);
+  --color-foreground: oklch(0.236 0.047 289.62);
+
+  /* Surface */
+  --color-card: oklch(1 0 0);
+  --color-card-foreground: oklch(0.236 0.047 289.62);
+  --color-popover: oklch(1 0 0);
+  --color-popover-foreground: oklch(0.236 0.047 289.62);
+
+  /* Brand */
+  --color-primary: oklch(0.5417 0.179 288.03);
+  --color-primary-foreground: oklch(1 0 0);
+  --color-secondary: oklch(0.6579 0.166 31.59);
+  --color-secondary-foreground: oklch(0.5075 0.144 31.48);
+  --color-neutral: oklch(0.236 0.047 289.62);
+  --color-neutral-foreground: oklch(1 0 0);
+
+  /* UI state */
+  --color-muted: oklch(0.9543 0.007 295.45);
+  --color-muted-foreground: oklch(0.5038 0.046 290.98);
+  --color-accent: oklch(0.9543 0.007 295.45);
+  --color-accent-foreground: oklch(0.236 0.047 289.62);
+  --color-destructive: oklch(0.577 0.245 27.33);
+  --color-destructive-foreground: oklch(1 0 0);
+  --color-success: oklch(0.62 0.15 152);
+
+  /* Form */
+  --color-border: oklch(0.8959 0.014 295.3);
+  --color-input: oklch(0.8959 0.014 295.3);
+  --color-ring: oklch(0.6936 0.133 291.52);
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+}
+
+.dark {
+  /* Base */
+  --color-background: oklch(0.236 0.047 289.62);
+  --color-foreground: oklch(0.9854 0.001 286.38);
+
+  /* Surface */
+  --color-card: oklch(0.3593 0.052 291.22);
+  --color-card-foreground: oklch(0.9854 0.001 286.38);
+  --color-popover: oklch(0.3593 0.052 291.22);
+  --color-popover-foreground: oklch(0.9854 0.001 286.38);
+
+  /* Brand */
+  --color-primary: oklch(0.6936 0.133 291.52);
+  --color-primary-foreground: oklch(0.236 0.047 289.62);
+  --color-secondary: oklch(0.7157 0.145 30.74);
+  --color-secondary-foreground: oklch(0.236 0.047 289.62);
+  --color-neutral: oklch(0.9854 0.001 286.38);
+  --color-neutral-foreground: oklch(0.236 0.047 289.62);
+
+  /* UI state */
+  --color-muted: oklch(0.3593 0.052 291.22);
+  --color-muted-foreground: oklch(0.6812 0.035 293.09);
+  --color-accent: oklch(0.3593 0.052 291.22);
+  --color-accent-foreground: oklch(0.9854 0.001 286.38);
+  --color-destructive: oklch(0.704 0.191 22.216);
+  --color-destructive-foreground: oklch(1 0 0);
+  --color-success: oklch(0.72 0.15 152);
+
+  /* Form */
+  --color-border: oklch(0.3593 0.052 291.22);
+  --color-input: oklch(0.3593 0.052 291.22);
+  --color-ring: oklch(0.6936 0.133 291.52);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50 tracking-tight;
+  }
+  body {
+    @apply bg-background text-foreground font-sans leading-normal;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
