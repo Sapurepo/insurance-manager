@@ -7,7 +7,7 @@ import {
   sheetMoney,
   sheetTemplateCsv,
 } from "./sheetImport";
-import { parseDelimited } from "./tabular";
+import { parseDelimited } from "@insurance/domain/tabular";
 
 const NOW = "2026-12-02T05:00:00Z";
 const ids = () => {

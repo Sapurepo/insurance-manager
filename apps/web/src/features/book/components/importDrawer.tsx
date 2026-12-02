@@ -17,7 +17,7 @@ import {
   type SheetSummary,
   sheetTemplateCsv,
 } from "../sheetImport";
-import { parseDelimited } from "../tabular";
+import { parseDelimited } from "@insurance/domain/tabular";
 import { edit, newId, useBook } from "../useBook";
 
 function downloadTemplate() {

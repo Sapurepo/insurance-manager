@@ -21,6 +21,17 @@ export interface Customer extends Rec {
   lastContactAt?: string;
   /** 처리한 연락 신호 키 → 처리한 날. 같은 신호가 다시 뜨지 않게 한다. */
   handled?: Record<string, string>;
+  /**
+   * 병력 확인(고지의무 정리)을 한 기록 — 날짜·자료 기준월·상품 개수만 남긴다.
+   * 병명·상병코드·진료 기록은 장부에 저장하지 않는다.
+   */
+  uwCheck?: {
+    at: string;
+    month: string;
+    eligible: number;
+    review: number;
+    disclose: number;
+  };
 }
 
 export type ContractStatus = "유지" | "가입 예정" | "만기" | "해지";
@@ -88,12 +99,19 @@ export interface Reminder extends Rec {
   done?: boolean;
 }
 
+/** 설계사 설정. id 는 고정("uw") — 가입 가능 상품 목록에서 숨기거나 고정한 상품 열쇠. */
+export interface Pref extends Rec {
+  hidden: string[];
+  pinned: string[];
+}
+
 export interface Book {
   schema: typeof BOOK_SCHEMA;
   customers: Record<string, Customer>;
   contracts: Record<string, Contract>;
   memos: Record<string, Memo>;
   reminders: Record<string, Reminder>;
+  prefs: Record<string, Pref>;
   /** 지운 레코드 id → 지운 시각. 다른 기기의 옛 사본이 되살리지 못하게 남긴다. */
   tombstones: Record<string, string>;
 }
@@ -103,6 +121,7 @@ export const COLLECTIONS = [
   "contracts",
   "memos",
   "reminders",
+  "prefs",
 ] as const;
 export type Collection = (typeof COLLECTIONS)[number];
 
@@ -112,6 +131,7 @@ export const emptyBook = (): Book => ({
   contracts: {},
   memos: {},
   reminders: {},
+  prefs: {},
   tombstones: {},
 });
 

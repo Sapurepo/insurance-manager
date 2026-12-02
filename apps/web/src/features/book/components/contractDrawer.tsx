@@ -314,7 +314,7 @@ export function ContractDrawer({
               </div>
               <Button
                 variant="grayLine"
-                size="sm"
+                size="md"
                 aria-label={`${c.name} 수정`}
                 onClick={() => {
                   setTarget(i);

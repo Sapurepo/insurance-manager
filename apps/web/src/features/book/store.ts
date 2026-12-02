@@ -133,6 +133,17 @@ export function resetBookStore() {
   writable = false;
 }
 
+/**
+ * 개발 전용: 드라이브 없이 가짜 장부로 화면을 띄운다(`/preview`). 저장소(sync)가 없어 드라이브에 쓰지 않는다.
+ */
+export function loadPreviewBook(book: Book) {
+  clearTimeout(timer);
+  sync = null;
+  token = null;
+  writable = true;
+  set({ ...idle, status: "ready", book });
+}
+
 const subscribe = (l: () => void) => {
   listeners.add(l);
   return () => listeners.delete(l);

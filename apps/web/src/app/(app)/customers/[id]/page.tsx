@@ -2,6 +2,7 @@
 
 import {
   Button,
+  buttonVariants,
   cn,
   DeleteButton,
   Input,
@@ -104,40 +105,57 @@ function ContractRow({
 }) {
   const live = contract.coverages.filter((c) => !c.ended).length;
   const dropping = contract.remodel === "해지";
+  // 이름은 남는 폭만큼만 쓰고 넘치면 말줄임, 동작 버튼은 항상 오른쪽 같은 자리에 둔다.
+  // 유지 중이 아닌 계약도 "해지로 보기" 자리를 비워 두어 수정·삭제 버튼의 위치가 줄마다 같다.
   return (
-    <li className="flex flex-wrap items-center gap-x-3 gap-y-2 py-3">
-      <Badge className={STATUS_STYLE[contract.status]}>{contract.status}</Badge>
-      <div className="mr-auto min-w-0">
-        <p className="text-b3-m text-title truncate">
+    <li className="flex items-center gap-3 py-3">
+      <Badge className={cn("shrink-0", STATUS_STYLE[contract.status])}>
+        {contract.status}
+      </Badge>
+      <div className="min-w-0 flex-1">
+        <p
+          className="text-b3-m text-title truncate"
+          title={`${contract.insurer} ${contract.productName}`}
+        >
           {contract.insurer} {contract.productName}
         </p>
-        <p className="text-caption1-m text-gray-600">
+        <p className="text-caption1-m truncate text-gray-600">
           월 {formatWon(contract.monthlyPremium)} · 담보 {live}개
           {contract.startDate ? ` · ${contract.startDate} 계약` : ""}
           {contract.insuredName ? ` · 피보험자 ${contract.insuredName}` : ""}
         </p>
       </div>
-      {contract.status === "유지" ? (
-        <Button
-          variant={dropping ? "danger" : "grayLine"}
-          size="sm"
-          aria-pressed={dropping}
-          onClick={() =>
-            edit((b, now) => setRemodel(b, contract.id, !dropping, now))
-          }
-        >
-          {dropping ? "비교에서 해지로 봄" : "비교에서 해지로 보기"}
+      <div className="flex shrink-0 items-center gap-2">
+        {/* 좁은 화면에서는 짧은 글자로 줄여 같은 자리를 지킨다. 낭독기에는 항상 전체 이름을 준다. */}
+        <div className="w-14 sm:w-36">
+          {contract.status === "유지" ? (
+            <Button
+              variant={dropping ? "danger" : "grayLine"}
+              size="md"
+              className="w-full px-0"
+              aria-pressed={dropping}
+              aria-label="비교에서 해지로 보기"
+              onClick={() =>
+                edit((b, now) => setRemodel(b, contract.id, !dropping, now))
+              }
+            >
+              <span className="sm:hidden">{dropping ? "해지 ✓" : "해지"}</span>
+              <span className="hidden sm:inline">
+                {dropping ? "비교에서 해지로 봄" : "비교에서 해지로 보기"}
+              </span>
+            </Button>
+          ) : null}
+        </div>
+        <Button variant="grayLine" size="md" onClick={onEdit}>
+          수정
         </Button>
-      ) : null}
-      <Button variant="grayLine" size="sm" onClick={onEdit}>
-        수정
-      </Button>
-      <DeleteButton
-        label={`${contract.productName} 계약 삭제`}
-        onConfirm={() =>
-          edit((b, now) => removeRecord(b, "contracts", contract.id, now))
-        }
-      />
+        <DeleteButton
+          label={`${contract.productName} 계약 삭제`}
+          onConfirm={() =>
+            edit((b, now) => removeRecord(b, "contracts", contract.id, now))
+          }
+        />
+      </div>
     </li>
   );
 }
@@ -179,8 +197,14 @@ export default function CustomerPage() {
   const reminders = Object.values(book.reminders)
     .filter((r) => r.customerId === id)
     .sort((a, b) => a.date.localeCompare(b.date));
-  // 병력 확인은 고지의무 단계에서 연결한다. 지금은 기존 보험 → 새 제안 → 비교표까지만 진행도를 본다.
-  const flowStep = planned.length ? 3 : active.length ? 2 : 1;
+  // 상담 순서: 병력 확인 → 기존 보험 → 새 제안 → 비교표. 지금 할 단계를 가리킨다.
+  const flowStep = !customer.uwCheck
+    ? 0
+    : planned.length
+      ? 3
+      : active.length
+        ? 2
+        : 1;
 
   const openContract = (target?: Contract) => {
     setContractTarget(target);
@@ -235,6 +259,22 @@ export default function CustomerPage() {
               </li>
             ))}
           </ol>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href={`/customers/${id}/disclosure`}
+              className={buttonVariants({
+                variant: customer.uwCheck ? "grayLine" : "primary",
+                size: "md",
+              })}
+            >
+              병력 확인
+            </Link>
+            <span className="text-b4-r text-body">
+              {customer.uwCheck
+                ? `${customer.uwCheck.at} 확인 · 가입 가능(예상) ${customer.uwCheck.eligible} · 확인 필요 ${customer.uwCheck.review} · 고지 해당 ${customer.uwCheck.disclose} (${customer.uwCheck.month} 자료)`
+                : "심평원 기록으로 고지 항목과 가입 가능 상품을 먼저 확인하세요."}
+            </span>
+          </div>
         </Section>
 
         <Section

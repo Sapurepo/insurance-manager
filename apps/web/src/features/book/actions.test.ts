@@ -1,12 +1,16 @@
 import {
   addMemo,
+  addProposal,
   addReminder,
   markHandled,
   removeCustomer,
   removeRecord,
   saveContract,
   saveCustomer,
+  saveUwCheck,
   setRemodel,
+  setUwPref,
+  uwPref,
 } from "./actions";
 import { emptyBook } from "./book";
 import { dueToday } from "./dueToday";
@@ -114,5 +118,56 @@ describe("장부 편집", () => {
     expect(dueToday(next, today)).toEqual([]);
     expect(next.reminders.r1!.done).toBe(true);
     expect(next.customers.c1!.lastContactAt).toBe(today);
+  });
+});
+
+describe("가입 가능 상품 설정·제안", () => {
+  it("숨기기와 고정은 함께 켜지지 않고, 끄면 빠진다", () => {
+    let book = setUwPref(seeded(), "A", "hidden", true, NOW);
+    book = setUwPref(book, "A", "pinned", true, LATER);
+    expect(uwPref(book)).toMatchObject({ hidden: [], pinned: ["A"] });
+    expect(uwPref(setUwPref(book, "A", "pinned", false, LATER))).toMatchObject({
+      hidden: [],
+      pinned: [],
+    });
+  });
+
+  it("병력 확인 기록에는 날짜·기준월·개수만 남는다", () => {
+    const book = saveUwCheck(
+      seeded(),
+      "c1",
+      {
+        at: "2026-12-02",
+        month: "2026-12",
+        eligible: 3,
+        review: 1,
+        disclose: 2,
+      },
+      LATER,
+    );
+    expect(book.customers.c1!.uwCheck).toEqual({
+      at: "2026-12-02",
+      month: "2026-12",
+      eligible: 3,
+      review: 1,
+      disclose: 2,
+    });
+  });
+
+  it("제안에 추가하면 가입 예정 계약이 생기고, 같은 상품은 두 번 들어가지 않는다", () => {
+    const proposal = {
+      insurer: "가상생명",
+      productName: "가상 암보험",
+      monthlyPremium: 60_000,
+      coverages: [{ name: "일반암 진단비", amount: 30_000_000 }],
+    };
+    const once = addProposal(seeded(), "p1", "c1", proposal, LATER);
+    expect(once.contracts.p1).toMatchObject({
+      status: "가입 예정",
+      customerId: "c1",
+      monthlyPremium: 60_000,
+    });
+    const twice = addProposal(once, "p2", "c1", proposal, LATER);
+    expect(Object.keys(twice.contracts).sort()).toEqual(["k1", "p1"]);
   });
 });

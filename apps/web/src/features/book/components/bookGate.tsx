@@ -71,7 +71,7 @@ export function BookGate({
         >
           <p className="text-b4-m text-warning-900 mr-auto">{s.error}</p>
           {s.status === "reconnect" ? (
-            <Button size="sm" onClick={connect}>
+            <Button size="md" onClick={connect}>
               다시 연결
             </Button>
           ) : null}

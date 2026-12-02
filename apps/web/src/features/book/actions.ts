@@ -169,3 +169,84 @@ export function markHandled(
       : book.reminders,
   };
 }
+
+const UW_PREF = "uw";
+
+/** 가입 가능 상품을 숨기거나 고정한다(둘은 함께 켜지지 않는다). */
+export function setUwPref(
+  book: Book,
+  key: string,
+  kind: "hidden" | "pinned",
+  on: boolean,
+  now: string,
+): Book {
+  const prev = book.prefs[UW_PREF] ?? {
+    id: UW_PREF,
+    hidden: [],
+    pinned: [],
+    updatedAt: now,
+  };
+  const other = kind === "hidden" ? "pinned" : "hidden";
+  const next = {
+    ...prev,
+    [kind]: on
+      ? [...new Set([...prev[kind], key])]
+      : prev[kind].filter((k) => k !== key),
+    [other]: on ? prev[other].filter((k) => k !== key) : prev[other],
+    updatedAt: now,
+  };
+  return { ...book, prefs: { ...book.prefs, [UW_PREF]: next } };
+}
+
+export const uwPref = (book: Book) =>
+  book.prefs[UW_PREF] ?? { hidden: [], pinned: [] };
+
+/** 병력 확인을 했다고 적는다 — 날짜·자료 기준월·상품 개수만. 병명·기록은 넣지 않는다. */
+export function saveUwCheck(
+  book: Book,
+  customerId: string,
+  check: NonNullable<Customer["uwCheck"]>,
+  now: string,
+): Book {
+  const customer = book.customers[customerId];
+  if (!customer) return book;
+  return {
+    ...book,
+    customers: {
+      ...book.customers,
+      [customerId]: { ...customer, uwCheck: check, updatedAt: now },
+    },
+  };
+}
+
+/**
+ * 가입 가능 상품을 "가입 예정" 계약으로 넣는다(새 제안). 같은 보험사·상품이 이미 가입 예정으로 있으면 그대로 둔다.
+ */
+export function addProposal(
+  book: Book,
+  id: string,
+  customerId: string,
+  proposal: {
+    insurer: string;
+    productName: string;
+    type?: string;
+    monthlyPremium: number;
+    coverages: { name: string; amount: number }[];
+  },
+  now: string,
+): Book {
+  const exists = Object.values(book.contracts).some(
+    (k) =>
+      k.customerId === customerId &&
+      k.status === "가입 예정" &&
+      k.insurer === proposal.insurer &&
+      k.productName === proposal.productName,
+  );
+  if (exists) return book;
+  return saveContract(
+    book,
+    id,
+    { ...proposal, customerId, status: "가입 예정" },
+    now,
+  );
+}

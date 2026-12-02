@@ -28,15 +28,18 @@ const TONE: Record<AccessTone, string> = {
 const NAV = [
   { label: "오늘", href: "/" },
   { label: "고객", href: "/customers" },
+  { label: "고지의무", href: "/disclosure" },
   { label: "정보", href: "/settings/about" },
 ];
 
 const navIndex = (pathname: string) =>
   pathname.startsWith("/customers")
     ? 1
-    : pathname.startsWith("/settings")
+    : pathname.startsWith("/disclosure")
       ? 2
-      : 0;
+      : pathname.startsWith("/settings")
+        ? 3
+        : 0;
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -54,19 +57,24 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const badge = accessLabel(me.access);
   const dueCount = book ? dueToday(book, todayKst()).length : 0;
   const active = navIndex(pathname);
-  const needsBook = active !== 2;
+  const needsBook = active !== 3;
 
   return (
     <div className="min-h-dvh bg-gray-50 pb-24 md:pb-0">
       <header className="sticky top-0 z-40 bg-white shadow-sm">
         <div className="page-gutter flex h-16 items-center gap-3">
-          <Link href="/" className="text-h5 text-title mr-auto">
+          <Link
+            href="/"
+            className="text-h5 text-title mr-auto whitespace-nowrap"
+          >
             보험 고객 관리
           </Link>
-          <SaveStatus />
+          <span className="hidden sm:inline">
+            <SaveStatus />
+          </span>
           <span
             className={cn(
-              "text-ele3-b rounded-sm px-2 py-0.5",
+              "text-ele3-b rounded-sm px-2 py-0.5 whitespace-nowrap",
               TONE[badge.tone],
             )}
           >
@@ -74,14 +82,14 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </span>
           <NotificationBell
             count={dueCount}
-            size={40}
+            size={32}
             label="오늘 연락할 고객"
             onClick={() => router.push("/")}
           />
           <span className="text-b4-m text-body hidden lg:inline">
             {me.name ?? me.email}
           </span>
-          <Button variant="grayLine" size="sm" onClick={() => logout.mutate()}>
+          <Button variant="grayLine" size="md" onClick={() => logout.mutate()}>
             로그아웃
           </Button>
         </div>
