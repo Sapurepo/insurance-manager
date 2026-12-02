@@ -3,6 +3,7 @@
 보험 설계사용 고객 관리 서비스입니다. Next.js 16 + NestJS 12 Turborepo 모노레포이며,
 고객 데이터는 설계사 본인 Google Drive 에만 저장합니다(BYOD).
 설계 결정과 단계별 계획은 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)를 봅니다.
+기능 범위와 반드시 지킬 개발 가이드라인(G-번호)은 [`docs/GUIDELINES.md`](docs/GUIDELINES.md)에 있습니다.
 
 ## Requirements
 
