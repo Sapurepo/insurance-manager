@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@insurance/ui";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 import type { Me } from "@/features/auth/types";
 import { ROOT_FOLDER } from "../driveFiles";
@@ -31,6 +31,15 @@ export function BookGate({
   }, [s.dirty, s.saving]);
 
   const connect = () => void connectDrive(CLIENT_ID, me.email);
+
+  // 화면을 열면 한 번 자동으로 연결해 본다. 보관한 토큰이 있거나 브라우저가 구글 창을 허용하면 버튼 없이 열린다.
+  const tried = useRef(false);
+  useEffect(() => {
+    if (tried.current || !CLIENT_ID) return;
+    tried.current = true;
+    if (s.status === "idle")
+      void connectDrive(CLIENT_ID, me.email, { quiet: true });
+  }, [s.status, me.email]);
 
   if (!s.book) {
     const connecting = s.status === "connecting";

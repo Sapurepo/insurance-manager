@@ -2,6 +2,7 @@ import { useSyncExternalStore } from "react";
 
 import { type Book, CorruptBookError } from "./book";
 import { createBookFile, DriveAuthError } from "./driveFiles";
+import { forgetDriveToken } from "./driveTokenCache";
 import { type DriveToken, requestDriveToken } from "./googleToken";
 import { DataLossError, mergeBooks } from "./merge";
 import { BookSync } from "./sync";
@@ -48,8 +49,15 @@ let writable = false;
 const message = (e: unknown) =>
   e instanceof Error ? e.message : "알 수 없는 오류가 났어요.";
 
-/** 버튼 클릭에서 부른다(구글 팝업). 다시 연결할 때도 같은 함수 — 저장 못 한 변경은 남겨 둔다. */
-export async function connectDrive(clientId: string, email: string) {
+/**
+ * 버튼 클릭에서 부른다(구글 팝업). 다시 연결할 때도 같은 함수 — 저장 못 한 변경은 남겨 둔다.
+ * quiet: 화면을 열 때 자동으로 해 보는 연결. 안 되면 오류를 띄우지 않고 연결 버튼을 그대로 보여 준다.
+ */
+export async function connectDrive(
+  clientId: string,
+  email: string,
+  { quiet = false } = {},
+) {
   const reconnecting = state.status === "reconnect";
   set({ status: "connecting", error: null });
   try {
@@ -62,6 +70,9 @@ export async function connectDrive(clientId: string, email: string) {
     }
     if (state.dirty) schedule(0);
   } catch (e) {
+    // 보관해 둔 토큰이 거절됐을 수 있다 — 지워서 다음 연결은 새로 받게 한다.
+    forgetDriveToken();
+    if (quiet) return set({ status: "idle", error: null });
     set({ status: reconnecting ? "reconnect" : "error", error: message(e) });
   }
 }
@@ -109,6 +120,7 @@ async function flush() {
     if (changedMeanwhile) schedule(SAVE_DELAY_MS);
   } catch (e) {
     if (e instanceof DriveAuthError) {
+      forgetDriveToken();
       return set({ saving: false, status: "reconnect", error: message(e) });
     }
     // 데이터가 사라질 수 있는 상황이면 멈춘다. 그 밖(네트워크 등)은 편집은 계속 받고 잠시 뒤 다시 저장한다.

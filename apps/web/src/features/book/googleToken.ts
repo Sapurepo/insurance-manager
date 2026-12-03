@@ -1,4 +1,6 @@
-// 브라우저가 직접 받는 Drive 토큰. 서버로 보내지 않고 메모리에만 둔다(BYOD).
+// 브라우저가 직접 받는 Drive 토큰. 서버로 보내지 않는다(BYOD). 탭이 열려 있는 동안만 보관한다(driveTokenCache).
+import { cachedDriveToken, rememberDriveToken } from "./driveTokenCache";
+
 export const DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.file";
 
 interface TokenResponse {
@@ -50,11 +52,16 @@ export interface DriveToken {
   expiresAt: number;
 }
 
-/** 팝업이 뜨므로 버튼 클릭 안에서 불러야 한다. 로그인한 계정으로 고정(login_hint). */
+/**
+ * 보관해 둔 토큰이 살아 있으면 그대로 쓰고, 없으면 구글 창을 띄운다(로그인한 계정으로 고정).
+ * 창은 버튼 클릭 안에서 불러야 확실히 뜬다 — 클릭 없이 부르면 브라우저가 막을 수 있다.
+ */
 export async function requestDriveToken(
   clientId: string,
   email: string,
 ): Promise<DriveToken> {
+  const cached = cachedDriveToken(email);
+  if (cached) return cached;
   const gis = await loadGis();
   return new Promise((resolve, reject) => {
     const client = gis.accounts.oauth2.initTokenClient({
@@ -69,10 +76,12 @@ export async function requestDriveToken(
             new Error("드라이브 파일 권한에 체크해야 저장할 수 있어요."),
           );
         }
-        resolve({
+        const token = {
           value: r.access_token,
           expiresAt: Date.now() + r.expires_in * 1000,
-        });
+        };
+        rememberDriveToken(email, token);
+        resolve(token);
       },
       error_callback: () => reject(new Error("드라이브 연결 창이 닫혔어요.")),
     });

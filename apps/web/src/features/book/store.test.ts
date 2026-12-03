@@ -138,6 +138,27 @@ describe("장부 저장소", () => {
     expect(names(saved())).toEqual(["김가나"]);
   });
 
+  it("자동 연결이 안 되면 오류 없이 연결 버튼 상태로 남고, 직접 누른 연결은 이유를 알려 준다", async () => {
+    const { requestDriveToken } = await import("./googleToken");
+    const hook = renderHook(() => useBookState());
+    vi.mocked(requestDriveToken).mockRejectedValueOnce(
+      new Error("드라이브 연결 창이 닫혔어요."),
+    );
+    await act(() =>
+      connectDrive("client", "planner@example.com", { quiet: true }),
+    );
+    expect(hook.result.current).toMatchObject({ status: "idle", error: null });
+
+    vi.mocked(requestDriveToken).mockRejectedValueOnce(
+      new Error("드라이브 연결 창이 닫혔어요."),
+    );
+    await act(() => connectDrive("client", "planner@example.com"));
+    expect(hook.result.current).toMatchObject({
+      status: "error",
+      error: "드라이브 연결 창이 닫혔어요.",
+    });
+  });
+
   it("드라이브에서 기록이 사라지는 저장이면 멈춘다", async () => {
     drive.text = JSON.stringify(
       saveCustomer(
