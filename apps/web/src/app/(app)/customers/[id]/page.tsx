@@ -318,7 +318,7 @@ export default function CustomerPage() {
           )}
         </Section>
 
-        <Section id="coverage" title="보장분석 — 유지 중인 계약">
+        <Section id="coverage" title="보장분석 · 유지 중인 계약">
           {active.length === 0 ? (
             <p className="text-b3-r text-disabled">유지 중인 계약이 없어요.</p>
           ) : (
@@ -347,7 +347,7 @@ export default function CustomerPage() {
           </p>
         </Section>
 
-        <Section id="remodel" title="리모델링 비교 — 지금 → 변경 후">
+        <Section id="remodel" title="리모델링 비교 · 지금 → 변경 후">
           {remodel.unchanged ? (
             <p className="text-b3-r text-disabled">
               비교할 변경이 없어요. 유지 중인 계약을 “비교에서 해지로 보기”로

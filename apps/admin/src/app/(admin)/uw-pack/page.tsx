@@ -167,7 +167,7 @@ export default function UwPackPage() {
             <ul className="flex flex-col gap-1">
               {built.counts.map((c) => (
                 <li key={c.file} className="text-b4-m text-body">
-                  {c.file} — 상품 {c.products}개
+                  {c.file} · 상품 {c.products}개
                 </li>
               ))}
             </ul>
@@ -177,19 +177,19 @@ export default function UwPackPage() {
                 className="bg-danger-50 flex flex-col gap-1 rounded-md p-3"
               >
                 <li className="text-b4-b text-danger-600">
-                  오류 {built.errors.length}건 — 고친 뒤 다시 추가해 주세요.
+                  오류 {built.errors.length}건. 고친 뒤 다시 추가해 주세요.
                   오류가 있으면 올릴 수 없어요.
                 </li>
                 {built.errors.map((e, i) => (
                   <li key={i} className="text-b4-r text-body">
-                    {e.file ? `${e.file}${e.row ? ` ${e.row}행` : ""} — ` : ""}
+                    {e.file ? `${e.file}${e.row ? ` ${e.row}행` : ""}: ` : ""}
                     {e.message}
                   </li>
                 ))}
               </ul>
             ) : (
               <p className="text-b4-m text-success-800">
-                검사 통과 — 상품 {built.pack?.products.length}개를 올릴 수
+                검사 통과. 상품 {built.pack?.products.length}개를 올릴 수
                 있어요.
               </p>
             )}

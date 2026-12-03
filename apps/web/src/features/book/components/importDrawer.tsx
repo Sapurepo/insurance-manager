@@ -134,7 +134,7 @@ export function ImportDrawer({
               </p>
               {result.skipped.map((s) => (
                 <p key={s.row} className="text-caption1-m text-body">
-                  {s.row}행 — {s.reason}
+                  {s.row}행: {s.reason}
                 </p>
               ))}
             </div>

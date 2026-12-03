@@ -101,7 +101,7 @@ function beyond(question: UwQuestion) {
       ? MEDICATION_LOOKBACK
       : MEDICAL_LOOKBACK;
   if (question.months <= limit) return "";
-  return ` ${limit / 12}년 넘는 기간은 심평원 자료에 없어요 — 본인 확인이 필요해요.`;
+  return ` ${limit / 12}년 넘는 기간은 심평원 자료에 없어요. 본인 확인이 필요해요.`;
 }
 
 export function evalQuestion(
@@ -290,7 +290,7 @@ export function matchProduct(
       return {
         ...base,
         verdict: "excluded",
-        excludedReason: `보험나이 ${age}세 — 가입 나이(${product.ageMin ?? 0}~${product.ageMax ?? "제한 없음"}세) 밖이에요.`,
+        excludedReason: `보험나이 ${age}세는 가입 나이(${product.ageMin ?? 0}~${product.ageMax ?? "제한 없음"}세) 밖이에요.`,
       };
     }
   }

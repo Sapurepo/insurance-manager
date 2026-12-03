@@ -32,7 +32,7 @@ export function ShareView({ snapshot: s }: { snapshot: ShareSnapshot }) {
         </p>
       </header>
 
-      <Card title="보장 합계 — 유지 중인 계약">
+      <Card title="보장 합계 · 유지 중인 계약">
         {s.totals.length === 0 ? (
           <p className="text-b4-r text-disabled">정리된 보장이 없어요.</p>
         ) : (
@@ -48,7 +48,7 @@ export function ShareView({ snapshot: s }: { snapshot: ShareSnapshot }) {
       </Card>
 
       {s.remodel ? (
-        <Card title="변경 제안 — 지금 → 변경 후">
+        <Card title="변경 제안 · 지금 → 변경 후">
           <p className="text-b3-m text-title">
             월 보험료 {formatWon(s.remodel.premium.before)} →{" "}
             {formatWon(s.remodel.premium.after)}

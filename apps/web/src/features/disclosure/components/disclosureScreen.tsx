@@ -478,7 +478,7 @@ export function DisclosureScreen({
             <ul className="flex flex-col gap-1">
               {Object.values(result.simplified).map((p) => (
                 <li key={p.id} className="text-b4-r text-body">
-                  <b className="text-b4-b text-title">간편고지 {p.label}</b> —{" "}
+                  <b className="text-b4-b text-title">간편고지 {p.label}</b>:{" "}
                   {p.verdictText} · 상품별 청약서 문항 확인 필요
                 </li>
               ))}

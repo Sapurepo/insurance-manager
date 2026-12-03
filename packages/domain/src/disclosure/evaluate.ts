@@ -412,7 +412,7 @@ export function evaluateDisclosure(
       verdictText: rows.map(([, text, q]) => `${text} ${ox(q)}`).join(" · "),
       policyWordingCheckRequired: true,
       policyWordingNote:
-        "상품별 청약서 문항 확인 필요 — 3·2·5 / 3·5·5 / 3·10·5 는 숫자만으로 질문 범위를 확정할 수 없습니다. 보험사 청약서 문항과 대조해 주세요.",
+        "상품별 청약서 문항 확인 필요. 3·2·5 / 3·5·5 / 3·10·5 는 숫자만으로 질문 범위를 확정할 수 없습니다. 보험사 청약서 문항과 대조해 주세요.",
       mappingAssumption: `3개월 이내 입원·수술·추가검사 소견, ${def.admissionYears}년 이내 입원·수술, ${def.criticalYears}년 이내 10대 중대질병으로 가정해 계산했습니다.`,
       needsDisclosure: q3m.hit || qAdmission.hit || qCritical.hit,
     };

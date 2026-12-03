@@ -131,7 +131,7 @@ export function buildPack(
       if (!parsed.success) {
         const issue = parsed.error.issues[0];
         return fail(
-          `${issue?.path.join(".") ?? ""} 칸을 확인해 주세요 — 보험사·상품명·심사형은 꼭 있어야 하고 나이·보험료는 숫자여야 해요.`,
+          `${issue?.path.join(".") ?? ""} 칸을 확인해 주세요. 보험사·상품명·심사형은 꼭 있어야 하고 나이·보험료는 숫자여야 해요.`,
         );
       }
       try {
@@ -142,9 +142,7 @@ export function buildPack(
       const key = productKey(parsed.data);
       const first = seen.get(key);
       if (first)
-        return fail(
-          `같은 상품(보험사·상품명·심사형)이 이미 있어요 — ${first}.`,
-        );
+        return fail(`같은 상품(보험사·상품명·심사형)이 이미 있어요: ${first}.`);
       seen.set(key, `${source.name} ${row}행`);
       products.push(parsed.data);
       count += 1;

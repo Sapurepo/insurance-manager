@@ -189,7 +189,7 @@ describe("화면 스모크", () => {
     expect(
       screen.getByText("고객 1명 · 계약 1건 · 담보 1개"),
     ).toBeInTheDocument();
-    expect(screen.getByText(/3행 — 고객명이 비어 있어요/)).toBeInTheDocument();
+    expect(screen.getByText(/3행: 고객명이 비어 있어요/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "확인" }));
     expect(
       screen.getByRole("heading", { name: "고객 3명" }),

@@ -152,7 +152,7 @@ function ProductRow({
           {match.questions.map((q) => (
             <li key={q.question.label} className="text-b4-r text-body">
               <b className="text-b4-b text-title">
-                {q.question.label} — {ANSWER_TEXT[q.answer]}
+                {q.question.label}: {ANSWER_TEXT[q.answer]}
               </b>
               <br />
               {q.note}
