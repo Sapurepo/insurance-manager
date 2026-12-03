@@ -9,5 +9,8 @@ export default defineConfig({
     root: import.meta.dirname,
     environment: "node",
     include: ["src/**/*.test.ts"],
+    // e2e 는 beforeAll 에서 PGlite 를 띄우고 마이그레이션까지 해서, 느린 PC(보안 프로그램 등)에서는
+    // 기본 10초를 넘겨 테스트 내용과 상관없이 실패한다.
+    hookTimeout: 60_000,
   },
 });
