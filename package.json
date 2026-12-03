@@ -5,6 +5,7 @@
   "description": "보험 고객 관리 서비스 모노레포 (Next.js + NestJS, BYOD)",
   "author": "",
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks",
     "dev": "turbo run dev",
     "dev:web": "turbo run dev --filter=@insurance/web",
     "dev:admin": "turbo run dev --filter=@insurance/admin",
