@@ -170,7 +170,7 @@ export function ContractDrawer({
     <div className="flex flex-col gap-3">
       <FamilyDrawerTitleBar>담보 수정</FamilyDrawerTitleBar>
       <div
-        className="flex max-h-[55dvh] flex-col gap-3 overflow-y-auto"
+        className="-m-1 flex max-h-[55dvh] flex-col gap-3 overflow-y-auto p-1"
         data-vaul-no-drag=""
       >
         <Field label="이름">
@@ -299,7 +299,7 @@ export function ContractDrawer({
           담보 {form.coverages.length}개
         </FamilyDrawerTitleBar>
         <ul
-          className="flex max-h-[40dvh] flex-col gap-2 overflow-y-auto"
+          className="-m-1 flex max-h-[40dvh] flex-col gap-2 overflow-y-auto p-1"
           data-vaul-no-drag=""
         >
           {form.coverages.map((c, i) => (
@@ -378,7 +378,7 @@ export function ContractDrawer({
           {contract ? "계약 수정" : "계약 추가"}
         </FamilyDrawerTitleBar>
         <div
-          className="flex max-h-[55dvh] flex-col gap-3 overflow-y-auto"
+          className="-m-1 flex max-h-[55dvh] flex-col gap-3 overflow-y-auto p-1"
           data-vaul-no-drag=""
         >
           <Field label="보험사">

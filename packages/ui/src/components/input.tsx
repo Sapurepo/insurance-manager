@@ -29,6 +29,16 @@ function Input({
         className,
       )}
       {...props}
+      // 날짜 입력란은 어디를 눌러도 달력이 열린다(달력 아이콘이 작고, 서랍 안에서는 잘 안 눌린다).
+      onClick={(e) => {
+        props.onClick?.(e);
+        if (props.type !== "date") return;
+        try {
+          e.currentTarget.showPicker();
+        } catch {
+          // 브라우저가 지원하지 않거나 막으면 기본 동작에 맡긴다.
+        }
+      }}
     />
   );
 }
