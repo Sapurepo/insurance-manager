@@ -91,6 +91,7 @@ const SCREENS = [
   { href: "/customers/c1/disclosure", label: "병력 확인" },
   { href: "/contracts", label: "계약 리스트" },
   { href: "/performance", label: "실적" },
+  { href: "/insurers", label: "보험사 전산" },
 ];
 
 export default function PreviewPage() {

@@ -6,7 +6,7 @@ import {
   ChartColumn,
   ClipboardCheck,
   FileText,
-  Info,
+  Building2,
   LogOut,
   Users,
 } from "lucide-react";
@@ -34,7 +34,7 @@ const NAV = [
   { label: "계약", Icon: FileText, href: "/contracts" },
   { label: "실적", Icon: ChartColumn, href: "/performance" },
   { label: "고지의무", Icon: ClipboardCheck, href: "/disclosure" },
-  { label: "정보", Icon: Info, href: "/settings/about" },
+  { label: "보험사", Icon: Building2, href: "/insurers" },
 ];
 
 /** 주소에 맞는 메뉴. 못 찾으면 "오늘". */
@@ -60,7 +60,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const badge = accessLabel(me.access);
   const dueCount = book ? dueToday(book, todayKst()).length : 0;
   const active = navIndex(pathname);
-  const needsBook = NAV[active]!.href !== "/settings/about";
+  // 보험사 전산·정보 화면은 고객 장부가 필요 없어 드라이브 연결 없이 연다.
+  const needsBook = !/^\/(insurers|settings)(\/|$)/.test(pathname);
 
   return (
     <div className="min-h-dvh bg-gray-50 pb-24 md:pb-0">
