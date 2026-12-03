@@ -65,3 +65,24 @@ export const uwPacks = pgTable("uw_packs", {
   uploadedBy: text("uploaded_by").notNull(),
   uploadedAt: ts("uploaded_at").notNull(),
 });
+
+/**
+ * 고객 링크. 브라우저가 암호화한 고객용 스냅샷(암호문)만 둔다 — 열쇠는 링크의 `#` 뒤에만 있어 서버는 내용을 읽지 못한다.
+ * 고객 이름 등 식별 정보 칼럼은 두지 않는다.
+ */
+export const shares = pgTable("shares", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: uuid("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  /** 링크 토큰의 SHA-256. 원문 토큰은 저장하지 않는다. */
+  tokenHash: text("token_hash").notNull().unique(),
+  /** base64url(iv + AES-GCM 암호문). 폐기하면 비운다. */
+  cipher: text("cipher").notNull(),
+  expiresAt: ts("expires_at").notNull(),
+  revokedAt: ts("revoked_at"),
+  viewCount: integer("view_count").notNull().default(0),
+  firstViewedAt: ts("first_viewed_at"),
+  lastViewedAt: ts("last_viewed_at"),
+  createdAt: ts("created_at").notNull().defaultNow(),
+});
