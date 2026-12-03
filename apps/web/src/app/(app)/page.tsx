@@ -5,6 +5,7 @@ import { AnimatedCounter } from "@insurance/ui";
 import { useMe } from "@/features/auth/hooks/useMe";
 import { premiumOf } from "@/features/book/analysis";
 import { DueList } from "@/features/book/components/dueList";
+import { MonthCalendar } from "@/features/book/components/monthCalendar";
 import { useBook } from "@/features/book/useBook";
 
 function Stat({
@@ -49,6 +50,10 @@ export default function DashboardPage() {
       <section className="flex flex-col gap-4 rounded-2xl bg-white p-6 shadow-xs">
         <h2 className="text-h4 text-title">오늘 연락할 고객</h2>
         <DueList planner={me?.name ?? "담당 설계사"} />
+      </section>
+      <section className="flex flex-col gap-4 rounded-2xl bg-white p-6 shadow-xs">
+        <h2 className="text-h4 text-title">달력과 할 일</h2>
+        <MonthCalendar />
       </section>
     </div>
   );
