@@ -35,10 +35,18 @@ pnpm dev
 ```bash
 pnpm db:up                                  # docker compose 로 Postgres 17
 cp apps/server/.env.example apps/server/.env  # GOOGLE_CLIENT_SECRET·ADMIN_EMAILS 채우기
+cp apps/web/.env.example apps/web/.env.local  # NEXT_PUBLIC_GOOGLE_CLIENT_ID = 서버 GOOGLE_CLIENT_ID
 pnpm --filter @insurance/server db:migrate
 pnpm dev:server
 pnpm dev:admin                              # 판매자 앱 http://localhost:3001
 ```
+
+`apps/web/.env.local`이 없으면 드라이브 연결 버튼이 잠겨 장부를 저장할 수 없습니다.
+구글 콘솔(OAuth 클라이언트)에는 승인된 리디렉션 URI `http://localhost:3000/api/auth/google/callback`·`http://localhost:3001/api/auth/google/callback`,
+승인된 JavaScript 원본 `http://localhost:3000` 을 등록하고, 동의 화면이 테스트 모드면 쓸 계정을 테스트 사용자에 넣습니다.
+
+Windows 에서는 저장소의 `.gitattributes` 가 줄바꿈을 LF 로 맞춥니다. 이 파일이 생기기 전에 받은 저장소라면
+`git config core.autocrlf false` 후 파일을 다시 받아야 `pnpm format:check` 가 통과합니다.
 
 `apps/web/.env.local`의 `NEXT_PUBLIC_API_MOCKING=enabled`로 백엔드 없이 MSW 가짜 응답(`apps/web/src/mocks`)으로 화면을 볼 수 있습니다(로그인 왕복 제외).
 
