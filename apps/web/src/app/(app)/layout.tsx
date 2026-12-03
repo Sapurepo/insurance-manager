@@ -1,13 +1,15 @@
 "use client";
 
+import { BounceSidebar, Button, cn, NotificationBell } from "@insurance/ui";
 import {
-  BounceSidebar,
-  Button,
-  cn,
-  GooeyNav,
-  NotificationBell,
-} from "@insurance/ui";
-import { LogOut } from "lucide-react";
+  CalendarCheck,
+  ChartColumn,
+  ClipboardCheck,
+  FileText,
+  Info,
+  LogOut,
+  Users,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -27,18 +29,13 @@ const TONE: Record<AccessTone, string> = {
 };
 
 const NAV = [
-  { label: "오늘", href: "/" },
-  { label: "고객", href: "/customers" },
-  { label: "계약", href: "/contracts" },
-  { label: "실적", href: "/performance" },
-  { label: "고지의무", href: "/disclosure" },
-  { label: "정보", href: "/settings/about" },
+  { label: "오늘", Icon: CalendarCheck, href: "/" },
+  { label: "고객", Icon: Users, href: "/customers" },
+  { label: "계약", Icon: FileText, href: "/contracts" },
+  { label: "실적", Icon: ChartColumn, href: "/performance" },
+  { label: "고지의무", Icon: ClipboardCheck, href: "/disclosure" },
+  { label: "정보", Icon: Info, href: "/settings/about" },
 ];
-
-/** 하단 메뉴(좁은 화면)용 — 긴 이름만 줄인다. 순서는 NAV 와 같다. */
-const MOBILE_NAV = NAV.map((n) =>
-  n.label === "고지의무" ? { ...n, label: "고지" } : n,
-);
 
 /** 주소에 맞는 메뉴. 못 찾으면 "오늘". */
 const navIndex = (pathname: string) =>
@@ -143,25 +140,29 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </main>
       </div>
 
-      {/* 메뉴 6개: 360px 이상은 sm, 그보다 좁으면 xs 로 줄여 화면 안에 들어오게 한다. 좁은 화면용 이름은 짧게. */}
-      <div className="fixed inset-x-0 bottom-4 z-40 hidden justify-center min-[360px]:flex md:hidden">
-        <GooeyNav
-          items={MOBILE_NAV}
-          value={active}
-          size="sm"
-          aria-label="주 메뉴"
-          className="shadow-md"
-        />
-      </div>
-      <div className="fixed inset-x-0 bottom-4 z-40 flex justify-center min-[360px]:hidden">
-        <GooeyNav
-          items={MOBILE_NAV}
-          value={active}
-          size="xs"
-          aria-label="주 메뉴"
-          className="shadow-md"
-        />
-      </div>
+      {/* 좁은 화면의 하단 탭 — 화면 폭을 6칸으로 똑같이 나눠 어떤 폭에서도 넘치지 않는다. */}
+      <nav
+        aria-label="주 메뉴"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
+      >
+        <ul className="mx-auto grid max-w-md grid-cols-6">
+          {NAV.map(({ label, href, Icon }, i) => (
+            <li key={href}>
+              <Link
+                href={href}
+                aria-current={i === active ? "page" : undefined}
+                className={cn(
+                  "text-caption1-m flex h-14 flex-col items-center justify-center gap-1 whitespace-nowrap",
+                  i === active ? "text-primary" : "text-gray-600",
+                )}
+              >
+                <Icon aria-hidden className="size-5" />
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
   );
 }
