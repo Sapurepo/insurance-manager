@@ -12,6 +12,7 @@ import {
 import Link from "next/link";
 
 import { useMe } from "@/features/auth/hooks/useMe";
+import { DUTY_NOTICE } from "@/features/disclosure/notice";
 import { revokeShare } from "@/features/share/api";
 import { SharePanel } from "@/features/share/components/sharePanel";
 import { useParams, useRouter } from "next/navigation";
@@ -421,6 +422,9 @@ export default function CustomerPage() {
         </Section>
 
         <Section id="memos" title="메모">
+          <p className="text-caption1-r text-body rounded-xl bg-gray-50 p-3">
+            {DUTY_NOTICE}
+          </p>
           <form
             className="flex gap-2"
             onSubmit={(e) => {

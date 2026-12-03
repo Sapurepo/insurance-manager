@@ -100,7 +100,10 @@ beforeEach(async () => {
   await act(() => connectDrive("client", "p@example.com"));
 });
 
+const consent = () => fireEvent.click(screen.getByRole("checkbox"));
+
 const analyzeCsv = () => {
+  consent();
   fireEvent.change(screen.getByLabelText("심평원 진료 기록"), {
     target: { value: CSV() },
   });
@@ -108,6 +111,26 @@ const analyzeCsv = () => {
 };
 
 describe("고지의무 화면", () => {
+  it("동의 확인 전에는 기록을 넣을 수 없고, 확인한 시각이 장부에 쌓인다 (G-12, G-14)", () => {
+    render(<Host />);
+    const book = () => renderHook(() => useBookState()).result.current.book!;
+    expect(screen.getByRole("button", { name: "정리하기" })).toBeDisabled();
+    expect(screen.getByLabelText("심평원 진료 기록")).toBeDisabled();
+    expect(screen.getByLabelText("심평원 파일")).toBeDisabled();
+    expect(book().customers.c1!.consentLog).toBeUndefined();
+
+    consent();
+    expect(screen.getByRole("button", { name: "정리하기" })).toBeEnabled();
+    expect(book().customers.c1!.consentLog).toHaveLength(1);
+    // 풀었다 다시 체크하면 기록이 지워지지 않고 하나 더 쌓인다.
+    consent();
+    consent();
+    expect(book().customers.c1!.consentLog).toHaveLength(2);
+    expect(
+      screen.getByText(/법적 고지의무·통지의무가 이행되지 않아요/),
+    ).toBeInTheDocument();
+  });
+
   it("기록을 넣으면 일반·간편고지를 정리하고, 환자명은 화면에 나오지 않는다", () => {
     render(<Host />);
     analyzeCsv();
@@ -227,6 +250,7 @@ vi.mock("./hiraPdf", () => {
 describe("심평원 PDF 불러오기", () => {
   it("비밀번호가 걸린 PDF 는 비밀번호를 물어 열고, 열고 나면 입력란을 치운다", async () => {
     render(<DisclosureScreen plannerName="홍길동" />);
+    consent();
     const file = new File(["%PDF"], "기록.pdf", { type: "application/pdf" });
     await act(async () => {
       fireEvent.change(screen.getByLabelText("심평원 파일"), {

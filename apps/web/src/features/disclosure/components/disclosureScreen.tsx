@@ -22,8 +22,11 @@ import {
 } from "@insurance/ui";
 import { useRef, useState } from "react";
 
+import { recordConsent } from "@/features/book/actions";
 import type { Customer } from "@/features/book/book";
+import { edit } from "@/features/book/useBook";
 import { PdfPasswordError, readPdfPages } from "../hiraPdf";
+import { CONSENT_LABEL, DUTY_NOTICE } from "../notice";
 import { ProductList } from "./productList";
 
 const TONES: { tone: MessageTone; label: string }[] = [
@@ -264,6 +267,8 @@ export function DisclosureScreen({
   // PDF 에서 읽은 줄(여러 파일을 합친다)과, 비밀번호를 기다리는 PDF. 비밀번호는 열고 나면 바로 지운다.
   const [pdfRows, setPdfRows] = useState<Record<string, string>[]>([]);
   const [locked, setLocked] = useState<File[]>([]);
+  // 동의 확인(G-12) — 체크 전에는 기록을 넣거나 정리할 수 없다. 화면을 열 때마다 다시 확인한다.
+  const [consented, setConsented] = useState(false);
   const [password, setPassword] = useState("");
   const asOfDate = todayKst();
 
@@ -321,7 +326,26 @@ export function DisclosureScreen({
           가능). 입력 내용은 이 기기에서만 처리되고 서버로 보내지 않아요. 저장도
           하지 않아 화면을 벗어나면 사라져요.
         </p>
+        <label className="text-b4-m text-title flex items-start gap-2">
+          <input
+            type="checkbox"
+            className="mt-1"
+            checked={consented}
+            onChange={(e) => {
+              // 고객 화면에서 열었으면 확인한 시각을 장부에 남긴다. 장부에 못 남기면 체크도 안 된다.
+              if (
+                e.target.checked &&
+                customer &&
+                !edit((b, now) => recordConsent(b, customer.id, now))
+              )
+                return;
+              setConsented(e.target.checked);
+            }}
+          />
+          {CONSENT_LABEL}
+        </label>
         <textarea
+          disabled={!consented}
           aria-label="심평원 진료 기록"
           placeholder="진료시작일, 병·의원(약국), 입원/외래, 주상병코드, 상병명 …"
           value={text}
@@ -331,12 +355,13 @@ export function DisclosureScreen({
           })}
         />
         <div className="flex flex-wrap gap-2">
-          <Button size="lg" onClick={() => run(text)}>
+          <Button size="lg" disabled={!consented} onClick={() => run(text)}>
             정리하기
           </Button>
           <Button
             variant="grayLine"
             size="lg"
+            disabled={!consented}
             onClick={() => fileRef.current?.click()}
           >
             파일에서 불러오기
@@ -361,6 +386,7 @@ export function DisclosureScreen({
             accept=".pdf,.csv,.txt,.tsv,application/pdf,text/csv,text/plain"
             multiple
             hidden
+            disabled={!consented}
             onChange={async (e) => {
               const files = [...(e.target.files ?? [])];
               e.target.value = "";
@@ -374,6 +400,9 @@ export function DisclosureScreen({
             }}
           />
         </div>
+        <p className="text-caption1-r text-body rounded-xl bg-gray-50 p-3">
+          {DUTY_NOTICE}
+        </p>
         {locked.length ? (
           <form
             className="flex flex-wrap items-center gap-2"

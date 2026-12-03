@@ -265,3 +265,24 @@ export function saveShare(
     shares: { ...book.shares, [share.id]: { ...share, updatedAt: now } },
   };
 }
+
+/** 진료 기록을 보기 전 "고객 동의를 받았다"고 확인한 시각을 남긴다(G-12). 지우지 않고 추가만 한다. */
+export function recordConsent(
+  book: Book,
+  customerId: string,
+  now: string,
+): Book {
+  const customer = book.customers[customerId];
+  if (!customer) return book;
+  return {
+    ...book,
+    customers: {
+      ...book.customers,
+      [customerId]: {
+        ...customer,
+        consentLog: [...(customer.consentLog ?? []), now],
+        updatedAt: now,
+      },
+    },
+  };
+}

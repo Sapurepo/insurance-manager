@@ -25,6 +25,11 @@ export interface Customer extends Rec {
    * 병력 확인(고지의무 정리)을 한 기록 — 날짜·자료 기준월·상품 개수만 남긴다.
    * 병명·상병코드·진료 기록은 장부에 저장하지 않는다.
    */
+  /**
+   * 진료 기록(민감정보)을 보기 전에 "고객 동의를 받았다"고 확인한 시각들(G-12). 추가만 한다.
+   * 설계사의 확인일 뿐, 고객 동의서 자체는 아니다.
+   */
+  consentLog?: string[];
   uwCheck?: {
     at: string;
     month: string;
