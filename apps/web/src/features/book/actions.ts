@@ -56,7 +56,7 @@ const buried = (book: Book, ids: string[], now: string) => ({
 
 /** 고객을 지우면 그 고객의 계약·메모·알림도 함께 지우고, 모두 지운 기록을 남긴다. */
 export function removeCustomer(book: Book, id: string, now: string): Book {
-  const owned = (rec: Record<string, { id: string; customerId: string }>) =>
+  const owned = (rec: Record<string, { id: string; customerId?: string }>) =>
     Object.values(rec)
       .filter((r) => r.customerId === id)
       .map((r) => r.id);
@@ -106,7 +106,8 @@ export function addMemo(
 export function addReminder(
   book: Book,
   id: string,
-  customerId: string,
+  /** 없으면 고객과 무관한 내 할 일 */
+  customerId: string | undefined,
   date: string,
   text: string,
   now: string,

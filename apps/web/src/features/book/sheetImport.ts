@@ -23,6 +23,12 @@ export const SHEET_COLUMNS = [
   "담보명",
   "가입금액",
   "담보만기",
+  "증권번호",
+  "계약자",
+  "피보험자",
+  "수익자",
+  "납입기간",
+  "납입주기",
 ] as const;
 
 type Column = (typeof SHEET_COLUMNS)[number];
@@ -42,6 +48,12 @@ const ALIASES: Record<Column, string[]> = {
   담보명: ["담보명", "담보", "특약명", "특약", "보장명", "보장내용"],
   가입금액: ["가입금액", "보장금액", "금액"],
   담보만기: ["담보만기", "특약만기", "보장만기"],
+  증권번호: ["증권번호", "계약번호", "증권no"],
+  계약자: ["계약자", "계약자명"],
+  피보험자: ["피보험자", "피보험자명"],
+  수익자: ["수익자", "수익자명", "사망수익자"],
+  납입기간: ["납입기간", "납기"],
+  납입주기: ["납입주기", "납입방법", "납입형태"],
 };
 
 const normalizeHeader = (v: unknown) =>
@@ -237,6 +249,13 @@ export function importSheet(
             : sheetMoney(get("월보험료")),
         startDate,
         maturityDate: sheetDate(get("만기일")) ?? prev?.maturityDate,
+        // 칸이 비어 있으면 손으로 넣어 둔 값을 지우지 않는다.
+        policyNumber: text(get("증권번호")) || prev?.policyNumber,
+        holderName: text(get("계약자")) || prev?.holderName,
+        insuredName: text(get("피보험자")) || prev?.insuredName,
+        beneficiaryName: text(get("수익자")) || prev?.beneficiaryName,
+        payPeriod: text(get("납입기간")) || prev?.payPeriod,
+        payCycle: text(get("납입주기")) || prev?.payCycle,
         coverages: (prev?.coverages ?? []).filter((c) => c.edited),
         source: "sheet",
         updatedAt: now,
@@ -284,6 +303,12 @@ export function sheetTemplateCsv() {
     "일반암 진단비",
     "30000000",
     "2044-11-20",
+    "L000000000",
+    "홍길동",
+    "홍길동",
+    "법정상속인",
+    "20년납",
+    "월납",
   ];
   return `﻿${SHEET_COLUMNS.join(",")}\r\n${example.join(",")}\r\n`;
 }

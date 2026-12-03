@@ -323,3 +323,49 @@ describe("붙여넣은 글·CSV 읽기", () => {
     ]);
   });
 });
+
+describe("계약 관계자·증권 칸", () => {
+  it("증권번호·계약자·피보험자·수익자·납입을 읽고, 빈 칸으로 다시 가져와도 넣어 둔 값을 지우지 않는다", () => {
+    const first = importSheet(
+      emptyBook(),
+      [
+        HEADER,
+        row({
+          고객명: "김가나",
+          보험사: "가상손해보험",
+          상품명: "건강보험",
+          증권번호: "L123",
+          계약자: "김부모",
+          피보험자: "김가나",
+          수익자: "법정상속인",
+          납입기간: "20년납",
+          납입주기: "월납",
+        }),
+      ],
+      NOW,
+      ids(),
+    ).book;
+    const contract = Object.values(first.contracts)[0]!;
+    expect(contract).toMatchObject({
+      policyNumber: "L123",
+      holderName: "김부모",
+      insuredName: "김가나",
+      beneficiaryName: "법정상속인",
+      payPeriod: "20년납",
+      payCycle: "월납",
+    });
+    const again = importSheet(
+      first,
+      [
+        HEADER,
+        row({ 고객명: "김가나", 보험사: "가상손해보험", 상품명: "건강보험" }),
+      ],
+      NOW,
+      ids(),
+    ).book;
+    expect(Object.values(again.contracts)[0]).toMatchObject({
+      policyNumber: "L123",
+      beneficiaryName: "법정상속인",
+    });
+  });
+});

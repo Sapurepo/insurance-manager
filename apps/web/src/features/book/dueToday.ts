@@ -152,7 +152,8 @@ export function dueToday(book: Book, today: string): DueItem[] {
   }
 
   for (const r of Object.values(book.reminders)) {
-    const customer = book.customers[r.customerId];
+    // 고객 없는 내 할 일은 달력에서만 보여 준다.
+    const customer = r.customerId ? book.customers[r.customerId] : undefined;
     if (customer && !r.done && r.date <= today) {
       items.push({
         customerId: customer.id,

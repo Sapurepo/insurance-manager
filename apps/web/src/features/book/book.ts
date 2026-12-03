@@ -74,8 +74,18 @@ export interface Contract extends Rec {
   startDate?: string;
   maturityDate?: string;
   renewal?: boolean;
+  /** 증권번호 */
+  policyNumber?: string;
+  /** 계약자가 고객 본인이 아닐 때 이름 */
+  holderName?: string;
   /** 피보험자가 고객 본인이 아닐 때 이름 */
   insuredName?: string;
+  /** 수익자(지정한 경우) */
+  beneficiaryName?: string;
+  /** 납입 기간 — 적힌 그대로(예: "20년납", "전기납") */
+  payPeriod?: string;
+  /** 납입 주기 — 적힌 그대로(예: "월납", "연납", "일시납") */
+  payCycle?: string;
   /** 리모델링 비교에서 유지 중인 계약을 해지로 볼지. 없으면 유지. */
   remodel?: "해지";
   coverages: Coverage[];
@@ -92,7 +102,8 @@ export interface Memo extends Rec {
 }
 
 export interface Reminder extends Rec {
-  customerId: string;
+  /** 없으면 고객과 무관한 내 할 일 */
+  customerId?: string;
   /** 알릴 날 YYYY-MM-DD */
   date: string;
   text: string;

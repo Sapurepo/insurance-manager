@@ -153,6 +153,12 @@ export function ContractDrawer({
           productName: form.productName.trim(),
           startDate: form.startDate || undefined,
           maturityDate: form.maturityDate || undefined,
+          policyNumber: form.policyNumber?.trim() || undefined,
+          holderName: form.holderName?.trim() || undefined,
+          insuredName: form.insuredName?.trim() || undefined,
+          beneficiaryName: form.beneficiaryName?.trim() || undefined,
+          payPeriod: form.payPeriod?.trim() || undefined,
+          payCycle: form.payCycle?.trim() || undefined,
         },
         now,
       ),
@@ -371,53 +377,100 @@ export function ContractDrawer({
         <FamilyDrawerTitleBar>
           {contract ? "계약 수정" : "계약 추가"}
         </FamilyDrawerTitleBar>
-        <Field label="보험사">
-          <Input
-            value={form.insurer}
-            onChange={(e) => set({ insurer: e.target.value })}
-          />
-        </Field>
-        <Field label="상품명">
-          <Input
-            value={form.productName}
-            onChange={(e) => set({ productName: e.target.value })}
-          />
-        </Field>
-        <div className="grid grid-cols-2 gap-3">
-          <Field label="상태">
-            <Select
-              value={form.status}
-              onChange={(e) =>
-                set({ status: e.target.value as ContractStatus })
-              }
-            >
-              {STATUSES.map((s) => (
-                <option key={s}>{s}</option>
-              ))}
-            </Select>
-          </Field>
-          <Field label="월 보험료(원)">
+        <div
+          className="flex max-h-[55dvh] flex-col gap-3 overflow-y-auto"
+          data-vaul-no-drag=""
+        >
+          <Field label="보험사">
             <Input
-              type="number"
-              min={0}
-              value={form.monthlyPremium || ""}
-              onChange={(e) => set({ monthlyPremium: Number(e.target.value) })}
+              value={form.insurer}
+              onChange={(e) => set({ insurer: e.target.value })}
             />
           </Field>
-          <Field label="계약일">
+          <Field label="상품명">
             <Input
-              type="date"
-              value={form.startDate ?? ""}
-              onChange={(e) => set({ startDate: e.target.value })}
+              value={form.productName}
+              onChange={(e) => set({ productName: e.target.value })}
             />
           </Field>
-          <Field label="만기일">
-            <Input
-              type="date"
-              value={form.maturityDate ?? ""}
-              onChange={(e) => set({ maturityDate: e.target.value })}
-            />
-          </Field>
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="상태">
+              <Select
+                value={form.status}
+                onChange={(e) =>
+                  set({ status: e.target.value as ContractStatus })
+                }
+              >
+                {STATUSES.map((s) => (
+                  <option key={s}>{s}</option>
+                ))}
+              </Select>
+            </Field>
+            <Field label="월 보험료(원)">
+              <Input
+                type="number"
+                min={0}
+                value={form.monthlyPremium || ""}
+                onChange={(e) =>
+                  set({ monthlyPremium: Number(e.target.value) })
+                }
+              />
+            </Field>
+            <Field label="계약일">
+              <Input
+                type="date"
+                value={form.startDate ?? ""}
+                onChange={(e) => set({ startDate: e.target.value })}
+              />
+            </Field>
+            <Field label="만기일">
+              <Input
+                type="date"
+                value={form.maturityDate ?? ""}
+                onChange={(e) => set({ maturityDate: e.target.value })}
+              />
+            </Field>
+            <Field label="증권번호">
+              <Input
+                value={form.policyNumber ?? ""}
+                onChange={(e) => set({ policyNumber: e.target.value })}
+              />
+            </Field>
+            <Field label="납입 기간">
+              <Input
+                placeholder="예: 20년납"
+                value={form.payPeriod ?? ""}
+                onChange={(e) => set({ payPeriod: e.target.value })}
+              />
+            </Field>
+            <Field label="납입 주기">
+              <Input
+                placeholder="예: 월납"
+                value={form.payCycle ?? ""}
+                onChange={(e) => set({ payCycle: e.target.value })}
+              />
+            </Field>
+            <Field label="계약자">
+              <Input
+                placeholder="고객 본인이면 비워 두세요"
+                value={form.holderName ?? ""}
+                onChange={(e) => set({ holderName: e.target.value })}
+              />
+            </Field>
+            <Field label="피보험자">
+              <Input
+                placeholder="고객 본인이면 비워 두세요"
+                value={form.insuredName ?? ""}
+                onChange={(e) => set({ insuredName: e.target.value })}
+              />
+            </Field>
+            <Field label="수익자">
+              <Input
+                value={form.beneficiaryName ?? ""}
+                onChange={(e) => set({ beneficiaryName: e.target.value })}
+              />
+            </Field>
+          </div>
         </div>
         <FamilyDrawerSecondaryButton
           className="mt-2"
