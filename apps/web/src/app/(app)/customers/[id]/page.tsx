@@ -10,6 +10,10 @@ import {
   StepPlayer,
 } from "@insurance/ui";
 import Link from "next/link";
+
+import { useMe } from "@/features/auth/hooks/useMe";
+import { revokeShare } from "@/features/share/api";
+import { SharePanel } from "@/features/share/components/sharePanel";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -39,6 +43,7 @@ const SECTIONS = [
   { id: "contracts", label: "계약" },
   { id: "coverage", label: "보장분석" },
   { id: "remodel", label: "리모델링 비교" },
+  { id: "share", label: "고객 링크" },
   { id: "memos", label: "메모" },
   { id: "reminders", label: "알림" },
 ];
@@ -166,6 +171,7 @@ export default function CustomerPage() {
   const book = useBook();
   const customer = book.customers[id];
 
+  const { data: me } = useMe();
   const [editing, setEditing] = useState(false);
   const [contractOpen, setContractOpen] = useState(false);
   const [contractTarget, setContractTarget] = useState<Contract>();
@@ -236,6 +242,10 @@ export default function CustomerPage() {
           <DeleteButton
             label={`${customer.name} 고객 삭제`}
             onConfirm={() => {
+              // 고객을 지우면 장부의 링크 기록도 지워지므로, 서버에 남은 링크를 먼저 폐기한다.
+              for (const s of Object.values(book.shares))
+                if (s.customerId === id && !s.revokedAt)
+                  void revokeShare(s.serverId).catch(() => {});
               edit((b, now) => removeCustomer(b, id, now));
               router.replace("/customers");
             }}
@@ -404,6 +414,10 @@ export default function CustomerPage() {
               </div>
             </>
           )}
+        </Section>
+
+        <Section id="share" title="고객 링크">
+          <SharePanel customer={customer} plannerName={me?.name ?? ""} />
         </Section>
 
         <Section id="memos" title="메모">

@@ -32,6 +32,14 @@ vi.mock("./driveFiles", async (orig) => ({
     backupDaily: async () => {},
   }),
 }));
+// 고객 링크는 서버 조회가 필요해 여기서는 빼고, features/share 테스트에서 따로 본다.
+vi.mock("@/features/share/components/sharePanel", () => ({
+  SharePanel: () => null,
+}));
+vi.mock("@/features/share/components/sentLinks", () => ({
+  SentLinks: () => null,
+}));
+vi.mock("@/features/share/api", () => ({ revokeShare: vi.fn() }));
 vi.mock("next/navigation", () => ({
   useParams: () => ({ id: nav.id }),
   useRouter: () => ({ replace: nav.replace, push: nav.push }),

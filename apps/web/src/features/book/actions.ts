@@ -1,4 +1,4 @@
-import type { Book, Contract, Customer, Memo, Reminder } from "./book";
+import type { Book, Contract, Customer, Memo, Reminder, Share } from "./book";
 import type { DueItem } from "./dueToday";
 
 // 장부를 바꾸는 순수 함수들. now·id 는 바깥에서 넣어 테스트가 결정적이다.
@@ -65,6 +65,7 @@ export function removeCustomer(book: Book, id: string, now: string): Book {
     ...owned(book.contracts),
     ...owned(book.memos),
     ...owned(book.reminders),
+    ...owned(book.shares),
   ];
   return {
     ...book,
@@ -72,6 +73,7 @@ export function removeCustomer(book: Book, id: string, now: string): Book {
     contracts: without(book.contracts, ids),
     memos: without(book.memos, ids),
     reminders: without(book.reminders, ids),
+    shares: without(book.shares, ids),
     tombstones: buried(book, ids, now),
   };
 }
@@ -250,4 +252,16 @@ export function addProposal(
     { ...proposal, customerId, status: "가입 예정" },
     now,
   );
+}
+
+/** 보낸 링크 기록을 넣거나 고친다(재발급한 주소, 폐기 시각). */
+export function saveShare(
+  book: Book,
+  share: Omit<Share, "updatedAt">,
+  now: string,
+): Book {
+  return {
+    ...book,
+    shares: { ...book.shares, [share.id]: { ...share, updatedAt: now } },
+  };
 }

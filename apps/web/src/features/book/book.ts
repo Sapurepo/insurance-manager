@@ -110,6 +110,25 @@ export interface Reminder extends Rec {
   done?: boolean;
 }
 
+/**
+ * 고객에게 보낸 링크 한 건 — 무엇을 언제 보냈는지 그대로 남긴다(G-30, G-31).
+ * 서버에는 읽을 수 없는 암호문만 있고, 누구에게 무엇을 보냈는지는 이 장부에만 있다.
+ */
+export interface Share extends Rec {
+  customerId: string;
+  /** 서버의 링크 id(만료·폐기·열람 횟수 조회용) */
+  serverId: string;
+  createdAt: string;
+  /** 설계사가 내용을 확인하고 보내기로 한 시각 */
+  approvedAt: string;
+  expiresAt: string;
+  /** 고객에게 준 주소(`/s/토큰#열쇠`). 폐기하면 지운다. */
+  path?: string;
+  revokedAt?: string;
+  /** 보낸 내용 그대로(features/share 의 ShareSnapshot) */
+  snapshot: unknown;
+}
+
 /** 설계사 설정. id 는 고정("uw") — 가입 가능 상품 목록에서 숨기거나 고정한 상품 열쇠. */
 export interface Pref extends Rec {
   hidden: string[];
@@ -123,6 +142,7 @@ export interface Book {
   memos: Record<string, Memo>;
   reminders: Record<string, Reminder>;
   prefs: Record<string, Pref>;
+  shares: Record<string, Share>;
   /** 지운 레코드 id → 지운 시각. 다른 기기의 옛 사본이 되살리지 못하게 남긴다. */
   tombstones: Record<string, string>;
 }
@@ -133,6 +153,7 @@ export const COLLECTIONS = [
   "memos",
   "reminders",
   "prefs",
+  "shares",
 ] as const;
 export type Collection = (typeof COLLECTIONS)[number];
 
@@ -143,6 +164,7 @@ export const emptyBook = (): Book => ({
   memos: {},
   reminders: {},
   prefs: {},
+  shares: {},
   tombstones: {},
 });
 
