@@ -1,0 +1,35 @@
+{
+  "name": "@insurance/admin",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack --port 3001",
+    "build": "next build",
+    "start": "next start --port 3001",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --root ../.. apps/admin/src --passWithNoTests"
+  },
+  "dependencies": {
+    "@insurance/api": "workspace:*",
+    "@insurance/domain": "workspace:*",
+    "@insurance/types": "workspace:*",
+    "@insurance/ui": "workspace:*",
+    "@tanstack/react-query": "^5",
+    "lucide-react": "^1.14.0",
+    "next": "^16.2.6",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@tailwindcss/typography": "^0.5.19",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "^16",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

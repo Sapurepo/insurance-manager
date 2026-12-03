@@ -1,0 +1,35 @@
+{
+  "name": "@insurance/domain",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./dates": {
+      "types": "./src/dates.ts",
+      "default": "./src/dates.ts"
+    },
+    "./disclosure": {
+      "types": "./src/disclosure/index.ts",
+      "default": "./src/disclosure/index.ts"
+    },
+    "./uw": {
+      "types": "./src/uw/index.ts",
+      "default": "./src/uw/index.ts"
+    },
+    "./tabular": {
+      "types": "./src/tabular.ts",
+      "default": "./src/tabular.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --root ../.. packages/domain/src --passWithNoTests"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "typescript": "^5"
+  }
+}

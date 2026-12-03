@@ -1,0 +1,324 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@source "../components";
+
+/*
+ * 구노 디자인 시스템(goono-design-system@1.0.0) 기초 토큰.
+ * 원본은 JS 객체(gds_service·gds_system·gds_theme·gds_typo)이며 값은 그대로 옮겼다.
+ * Tailwind 기본 팔레트·그림자·radius·breakpoint 는 지우고 구노 값만 남긴다(임의 색 사용 방지).
+ * 이름 대응표: packages/ui/DESIGN_TOKENS.md
+ */
+@theme {
+  --font-sans:
+    var(--font-noto-sans-kr), -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol";
+
+  /* ── 팔레트: gds_service ── */
+  --color-*: initial;
+  --color-black: #000;
+  --color-white: #fff;
+
+  --color-primary-1000: #08204a;
+  --color-primary-900: #0c306f;
+  --color-primary-800: #0f4094;
+  --color-primary-700: #1351b9;
+  --color-primary-600: #1761de;
+  --color-primary-500: #3578ea;
+  --color-primary-400: #598fee;
+  --color-primary-300: #7ea8f1;
+  --color-primary-200: #a3c1f5;
+  --color-primary-100: #c8daf9;
+  --color-primary-50: #edf3fd;
+
+  --color-green-1000: #0b4b2d;
+  --color-green-900: #116f42;
+  --color-green-800: #169257;
+  --color-green-700: #1cb56c;
+  --color-green-600: #21d981;
+  --color-green-500: #41e295;
+  --color-green-400: #64e7a9;
+  --color-green-300: #88edbc;
+  --color-green-200: #abf2d0;
+  --color-green-100: #cef8e4;
+  --color-green-50: #f2fdf8;
+
+  --color-cool-gray-900: #263238;
+  --color-cool-gray-800: #37474f;
+  --color-cool-gray-700: #455a64;
+  --color-cool-gray-600: #546e7a;
+  --color-cool-gray-500: #607d8b;
+  --color-cool-gray-400: #78909c;
+  --color-cool-gray-300: #90a4ae;
+  --color-cool-gray-200: #b0bec5;
+  --color-cool-gray-100: #cfd8dc;
+  --color-cool-gray-50: #eceff1;
+
+  --color-gray-900: #212529;
+  --color-gray-800: #343a40;
+  --color-gray-700: #495057;
+  --color-gray-600: #868e96;
+  --color-gray-500: #adb5bd;
+  --color-gray-400: #ced4da;
+  --color-gray-300: #dee2e6;
+  --color-gray-200: #e9ecef;
+  --color-gray-100: #f1f3f5;
+  --color-gray-50: #f8f9fa;
+
+  /* ── 시스템 색: gds_system ── */
+  --color-danger-900: #260803;
+  --color-danger-800: #551207;
+  --color-danger-700: #841b0b;
+  --color-danger-600: #b2250f;
+  --color-danger-500: #e12f13;
+  --color-danger-400: #ee5139;
+  --color-danger-300: #fa7561;
+  --color-danger-200: #fca092;
+  --color-danger-100: #fdcbc4;
+  --color-danger-50: #fff6f5;
+
+  --color-warning-900: #ff6f00;
+  --color-warning-800: #ff8f00;
+  --color-warning-700: #ffa000;
+  --color-warning-600: #ffb300;
+  --color-warning-500: #ffc107;
+  --color-warning-400: #ffca28;
+  --color-warning-300: #ffd54f;
+  --color-warning-200: #ffe082;
+  --color-warning-100: #ffecb3;
+  --color-warning-50: #fff9e5;
+
+  --color-success-900: #004d40;
+  --color-success-800: #00695c;
+  --color-success-700: #00796b;
+  --color-success-600: #00897b;
+  --color-success-500: #009688;
+  --color-success-400: #26a69a;
+  --color-success-300: #4db6ac;
+  --color-success-200: #80cbc4;
+  --color-success-100: #b2dfdb;
+  --color-success-50: #e0f2f1;
+
+  /* ── 의미 색: gds_theme + GoonoTypography textcolor ── */
+  --color-title: var(--color-gray-900); /* textcolor="title" */
+  --color-body: var(--color-gray-700); /* textcolor="text" (gray_7_text) */
+  --color-cool-body: var(--color-cool-gray-700); /* textcolor="cool_text" */
+  --color-disabled: var(
+    --color-gray-500
+  ); /* textcolor="disabled" (gray_5_body) */
+  --color-primary-light: var(--color-primary-300);
+
+  --color-background: var(--color-white);
+  --color-foreground: var(--color-title);
+  --color-card: var(--color-white);
+  --color-card-foreground: var(--color-title);
+  --color-popover: var(--color-white);
+  --color-popover-foreground: var(--color-title);
+
+  --color-primary: var(--color-primary-600); /* gds_theme.primary */
+  --color-primary-foreground: var(--color-white);
+  --color-secondary: var(--color-green-700); /* gds_theme.service_green */
+  --color-secondary-foreground: var(--color-white);
+  --color-neutral: var(--color-gray-900);
+  --color-neutral-foreground: var(--color-white);
+
+  --color-muted: var(--color-gray-100); /* gray_1 */
+  --color-muted-foreground: var(--color-body);
+  --color-accent: var(--color-gray-100);
+  --color-accent-foreground: var(--color-title);
+  --color-danger: var(--color-danger-500); /* gds_theme.danger */
+  --color-destructive: var(--color-danger);
+  --color-destructive-foreground: var(--color-white);
+  --color-success: var(--color-success-500); /* gds_theme.success */
+  --color-warning: var(--color-warning-600); /* gds_theme.warning */
+
+  --color-border: var(--color-gray-300); /* border_3 */
+  --color-input: var(--color-gray-300);
+  --color-ring: var(--color-primary-500);
+  --color-dim: rgb(0 0 0 / 0.4); /* dim_bg */
+
+  /* ── 굵기: 구노는 숫자를 한 칸씩 올려 썼다(500=Regular 파일). 같은 모양이 나오도록 실제 굵기로 맞춘다 ── */
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* ── 타이포그래피: gds_typo (text-h1, text-b2-m … 한 클래스로 크기·행간·자간·굵기) ── */
+  --text-*: initial;
+  --text-h1: 2rem;
+  --text-h1--line-height: 2;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h1--font-weight: 700;
+  --text-h2: 2rem;
+  --text-h2--line-height: 1.3;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h2--font-weight: 700;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.4;
+  --text-h3--letter-spacing: -0.03em;
+  --text-h3--font-weight: 700;
+  --text-h4: 1.25rem;
+  --text-h4--line-height: 1.4;
+  --text-h4--letter-spacing: -0.06em;
+  --text-h4--font-weight: 700;
+  --text-h5: 1.125rem;
+  --text-h5--line-height: 1.4;
+  --text-h5--letter-spacing: -0.02em;
+  --text-h5--font-weight: 700;
+
+  --text-b1-r: 1.125rem;
+  --text-b1-r--line-height: 1.5;
+  --text-b1-r--letter-spacing: -0.072em;
+  --text-b1-r--font-weight: 400;
+  --text-b1-m: 1.125rem;
+  --text-b1-m--line-height: 1.5;
+  --text-b1-m--letter-spacing: -0.072em;
+  --text-b1-m--font-weight: 500;
+  --text-b1-b: 1.125rem;
+  --text-b1-b--line-height: 1.5;
+  --text-b1-b--letter-spacing: -0.06em;
+  --text-b1-b--font-weight: 700;
+
+  --text-b2-r: 1rem;
+  --text-b2-r--line-height: 1.58;
+  --text-b2-r--letter-spacing: -0.03em;
+  --text-b2-r--font-weight: 400;
+  --text-b2-m: 1rem;
+  --text-b2-m--line-height: 1.58;
+  --text-b2-m--letter-spacing: -0.03em;
+  --text-b2-m--font-weight: 500;
+  --text-b2-b: 1rem;
+  --text-b2-b--line-height: 1.58;
+  --text-b2-b--letter-spacing: -0.03em;
+  --text-b2-b--font-weight: 700;
+
+  --text-b3-r: 0.9375rem;
+  --text-b3-r--line-height: 1.6;
+  --text-b3-r--letter-spacing: -0.06em;
+  --text-b3-r--font-weight: 400;
+  --text-b3-m: 0.9375rem;
+  --text-b3-m--line-height: 1.6;
+  --text-b3-m--letter-spacing: -0.06em;
+  --text-b3-m--font-weight: 500;
+  --text-b3-b: 0.9375rem;
+  --text-b3-b--line-height: 1.6;
+  --text-b3-b--letter-spacing: -0.06em;
+  --text-b3-b--font-weight: 700;
+
+  --text-b4-r: 0.875rem;
+  --text-b4-r--line-height: 1.6;
+  --text-b4-r--letter-spacing: -0.02em;
+  --text-b4-r--font-weight: 400;
+  --text-b4-m: 0.875rem;
+  --text-b4-m--line-height: 1.6;
+  --text-b4-m--letter-spacing: -0.028em;
+  --text-b4-m--font-weight: 500;
+  --text-b4-b: 0.875rem;
+  --text-b4-b--line-height: 1.6;
+  --text-b4-b--letter-spacing: -0.028em;
+  --text-b4-b--font-weight: 700;
+
+  /* element: 버튼·인터페이스 */
+  --text-ele1-m: 1rem;
+  --text-ele1-m--line-height: 1.6;
+  --text-ele1-m--letter-spacing: -0.034em;
+  --text-ele1-m--font-weight: 500;
+  --text-ele1-b: 1rem;
+  --text-ele1-b--line-height: 1.6;
+  --text-ele1-b--letter-spacing: -0.03em;
+  --text-ele1-b--font-weight: 700;
+  --text-ele2-m: 0.875rem;
+  --text-ele2-m--line-height: 1.7;
+  --text-ele2-m--letter-spacing: -0.02em;
+  --text-ele2-m--font-weight: 500;
+  --text-ele2-b: 0.875rem;
+  --text-ele2-b--line-height: 1.7;
+  --text-ele2-b--letter-spacing: -0.02em;
+  --text-ele2-b--font-weight: 700;
+  --text-ele3-m: 0.75rem;
+  --text-ele3-m--line-height: 1.7;
+  --text-ele3-m--letter-spacing: -0.02em;
+  --text-ele3-m--font-weight: 500;
+  --text-ele3-b: 0.75rem;
+  --text-ele3-b--line-height: 1.7;
+  --text-ele3-b--letter-spacing: -0.02em;
+  --text-ele3-b--font-weight: 700;
+
+  /* caption: 주석 */
+  --text-caption1-r: 0.75rem;
+  --text-caption1-r--line-height: 1.5;
+  --text-caption1-r--letter-spacing: -0.04em;
+  --text-caption1-r--font-weight: 400;
+  --text-caption1-m: 0.75rem;
+  --text-caption1-m--line-height: 1.5;
+  --text-caption1-m--letter-spacing: -0.04em;
+  --text-caption1-m--font-weight: 500;
+  --text-caption1-b: 0.75rem;
+  --text-caption1-b--line-height: 1.5;
+  --text-caption1-b--letter-spacing: -0.04em;
+  --text-caption1-b--font-weight: 700;
+  --text-caption2-r: 0.625rem;
+  --text-caption2-r--line-height: 1.6;
+  --text-caption2-r--letter-spacing: -0.04em;
+  --text-caption2-r--font-weight: 400;
+  --text-caption2-m: 0.625rem;
+  --text-caption2-m--line-height: 1.6;
+  --text-caption2-m--letter-spacing: -0.04em;
+  --text-caption2-m--font-weight: 500;
+  --text-caption2-b: 0.625rem;
+  --text-caption2-b--line-height: 1.6;
+  --text-caption2-b--letter-spacing: -0.04em;
+  --text-caption2-b--font-weight: 700;
+
+  /* ── 그림자: shadow_1~5 ── */
+  --shadow-*: initial;
+  --shadow-xs: 0 0 4px rgb(0 0 0 / 0.04); /* shadow_1 · section */
+  --shadow-sm: 0 1px 16px rgb(0 0 0 / 0.06); /* shadow_2 · card, header, select option */
+  --shadow-md: 0 4px 12px rgb(33 37 41 / 0.19); /* shadow_3 · menu, popover, modal, toast, dropdown */
+  --shadow-lg: 0 6px 16px rgb(33 37 41 / 0.25); /* shadow_4 · card:hover */
+  --shadow-xl: 0 8px 20px rgb(33 37 41 / 0.3); /* shadow_5 */
+
+  /* ── 모서리: round_1~6 ── */
+  --radius-*: initial;
+  --radius-xs: 2px; /* round_1 */
+  --radius-sm: 4px; /* round_2 */
+  --radius-md: 8px; /* round_3 */
+  --radius-lg: 10px; /* round_4 */
+  --radius-xl: 12px; /* round_5 */
+  --radius-2xl: 16px; /* round_6 */
+
+  /* ── breakpoint: break_* (min-width) ── */
+  --breakpoint-*: initial;
+  --breakpoint-xs: 361px;
+  --breakpoint-sm: 601px;
+  --breakpoint-tablet: 821px;
+  --breakpoint-md: 1025px;
+  --breakpoint-lg: 1281px;
+  --breakpoint-xl: 1921px;
+
+  /* ── 레이아웃 폭: max-w-content, w-sidebar … ── */
+  --container-wrap: 1920px; /* max_wrap */
+  --container-content: 1272px; /* max_content */
+  --container-content-lg: 940px; /* max_content_lg */
+  --container-content-md: 932px; /* max_content_md */
+  --container-section-lg: 872px; /* max_section_lg */
+  --container-sidebar: 280px; /* sidebar_width */
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans leading-normal antialiased;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  } /* Select 의 화살표 — 위치·여백은 컴포넌트 클래스가 정한다. */
+  [data-slot="select"] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236b7280' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  }
+}

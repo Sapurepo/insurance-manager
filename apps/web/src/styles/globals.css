@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@import "@insurance/ui/styles/globals.css";
+@plugin "@tailwindcss/typography";
+
+/**
+    * 높이 기준 변형 (width 브레이크포인트와 별개)
+    * 세로가 짧은 화면(가로모드 등)에서 간격 압축·비필수 요소 숨김에 사용해 스크롤 방지
+*/
+@custom-variant short (@media (max-height: 896px));
+@custom-variant shorter (@media (max-height: 672px));
+
+/**
+    * 페이지 콘텐츠 컨테이너 (구노 base_container)
+    * 콘텐츠 최대 1272px + 좌우 여백 20px, 중앙 정렬
+*/
+@utility page-gutter {
+  box-sizing: border-box;
+  max-width: calc(var(--container-content) + 40px);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
