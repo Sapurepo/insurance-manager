@@ -7,6 +7,7 @@ import {
   GooeyNav,
   NotificationBell,
 } from "@insurance/ui";
+import { LogOut } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -33,6 +34,11 @@ const NAV = [
   { label: "고지의무", href: "/disclosure" },
   { label: "정보", href: "/settings/about" },
 ];
+
+/** 하단 메뉴(좁은 화면)용 — 긴 이름만 줄인다. 순서는 NAV 와 같다. */
+const MOBILE_NAV = NAV.map((n) =>
+  n.label === "고지의무" ? { ...n, label: "고지" } : n,
+);
 
 /** 주소에 맞는 메뉴. 못 찾으면 "오늘". */
 const navIndex = (pathname: string) =>
@@ -62,10 +68,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-dvh bg-gray-50 pb-24 md:pb-0">
       <header className="sticky top-0 z-40 bg-white shadow-sm">
-        <div className="page-gutter flex h-16 items-center gap-3">
+        <div className="page-gutter flex h-16 items-center gap-2 sm:gap-3">
           <Link
             href="/"
-            className="text-h5 text-title mr-auto whitespace-nowrap"
+            className="text-h5 text-title mr-auto min-w-0 truncate"
           >
             보험 고객 관리
           </Link>
@@ -89,8 +95,16 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <span className="text-b4-m text-body hidden lg:inline">
             {me.name ?? me.email}
           </span>
-          <Button variant="grayLine" size="md" onClick={() => logout.mutate()}>
-            로그아웃
+          {/* 좁은 화면에서는 글자 대신 아이콘만 보여 헤더가 화면 밖으로 나가지 않게 한다. */}
+          <Button
+            variant="grayLine"
+            size="md"
+            className="shrink-0 px-0 max-sm:w-8"
+            aria-label="로그아웃"
+            onClick={() => logout.mutate()}
+          >
+            <LogOut aria-hidden className="sm:hidden" />
+            <span className="hidden px-4 sm:inline">로그아웃</span>
           </Button>
         </div>
       </header>
@@ -129,11 +143,21 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </main>
       </div>
 
-      <div className="fixed inset-x-0 bottom-4 z-40 flex justify-center md:hidden">
+      {/* 메뉴 6개: 360px 이상은 sm, 그보다 좁으면 xs 로 줄여 화면 안에 들어오게 한다. 좁은 화면용 이름은 짧게. */}
+      <div className="fixed inset-x-0 bottom-4 z-40 hidden justify-center min-[360px]:flex md:hidden">
         <GooeyNav
-          items={NAV}
+          items={MOBILE_NAV}
           value={active}
-          size="sm" // 메뉴 6개가 390px 폭에 들어가는 크기
+          size="sm"
+          aria-label="주 메뉴"
+          className="shadow-md"
+        />
+      </div>
+      <div className="fixed inset-x-0 bottom-4 z-40 flex justify-center min-[360px]:hidden">
+        <GooeyNav
+          items={MOBILE_NAV}
+          value={active}
+          size="xs"
           aria-label="주 메뉴"
           className="shadow-md"
         />

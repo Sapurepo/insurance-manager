@@ -114,24 +114,27 @@ function ContractRow({
   // 이름은 남는 폭만큼만 쓰고 넘치면 말줄임, 동작 버튼은 항상 오른쪽 같은 자리에 둔다.
   // 유지 중이 아닌 계약도 "해지로 보기" 자리를 비워 두어 수정·삭제 버튼의 위치가 줄마다 같다.
   return (
-    <li className="flex items-center gap-3 py-3">
-      <Badge className={cn("shrink-0", STATUS_STYLE[contract.status])}>
-        {contract.status}
-      </Badge>
-      <div className="min-w-0 flex-1">
-        <p
-          className="text-b3-m text-title truncate"
-          title={`${contract.insurer} ${contract.productName}`}
-        >
-          {contract.insurer} {contract.productName}
-        </p>
-        <p className="text-caption1-m truncate text-gray-600">
-          월 {formatWon(contract.monthlyPremium)} · 담보 {live}개
-          {contract.startDate ? ` · ${contract.startDate} 계약` : ""}
-          {contract.insuredName ? ` · 피보험자 ${contract.insuredName}` : ""}
-        </p>
+    <li className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:gap-3">
+      {/* 좁은 화면에서는 이름 줄과 버튼 줄을 나눠, 이름이 버튼에 밀려 한두 글자만 남지 않게 한다. */}
+      <div className="flex min-w-0 items-center gap-3 sm:flex-1">
+        <Badge className={cn("shrink-0", STATUS_STYLE[contract.status])}>
+          {contract.status}
+        </Badge>
+        <div className="min-w-0 flex-1">
+          <p
+            className="text-b3-m text-title truncate"
+            title={`${contract.insurer} ${contract.productName}`}
+          >
+            {contract.insurer} {contract.productName}
+          </p>
+          <p className="text-caption1-m truncate text-gray-600">
+            월 {formatWon(contract.monthlyPremium)} · 담보 {live}개
+            {contract.startDate ? ` · ${contract.startDate} 계약` : ""}
+            {contract.insuredName ? ` · 피보험자 ${contract.insuredName}` : ""}
+          </p>
+        </div>
       </div>
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="flex shrink-0 items-center justify-end gap-2">
         {/* 좁은 화면에서는 짧은 글자로 줄여 같은 자리를 지킨다. 낭독기에는 항상 전체 이름을 준다. */}
         <div className="w-14 sm:w-36">
           {contract.status === "유지" ? (
@@ -436,7 +439,7 @@ export default function CustomerPage() {
           >
             <Input
               aria-label="메모"
-              placeholder="상담 내용을 적어 두세요"
+              placeholder="상담 내용 적기"
               value={memo}
               onChange={(e) => setMemo(e.target.value)}
             />

@@ -452,14 +452,14 @@ export function ContractDrawer({
             </Field>
             <Field label="계약자">
               <Input
-                placeholder="고객 본인이면 비워 두세요"
+                placeholder="본인이면 비움"
                 value={form.holderName ?? ""}
                 onChange={(e) => set({ holderName: e.target.value })}
               />
             </Field>
             <Field label="피보험자">
               <Input
-                placeholder="고객 본인이면 비워 두세요"
+                placeholder="본인이면 비움"
                 value={form.insuredName ?? ""}
                 onChange={(e) => set({ insuredName: e.target.value })}
               />

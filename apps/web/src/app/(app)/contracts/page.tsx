@@ -43,13 +43,14 @@ export default function ContractsPage() {
           placeholder="이름·보험사·상품·증권번호"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="w-56"
+          // 좁은 화면에서는 아랫줄을 통째로 써서 안내 글자가 잘리지 않게 한다.
+          className="order-last w-full sm:order-none sm:w-56"
         />
         <Select
           aria-label="상태"
           value={status}
           onChange={(e) => setStatus(e.target.value as ContractStatus | "")}
-          className="w-32"
+          className="w-32 shrink-0"
         >
           <option value="">모든 상태</option>
           {STATUSES.map((s) => (
