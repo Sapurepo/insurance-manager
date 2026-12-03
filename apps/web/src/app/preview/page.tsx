@@ -89,6 +89,8 @@ const SCREENS = [
   { href: "/customers", label: "고객 목록" },
   { href: "/customers/c1", label: "고객 상세" },
   { href: "/customers/c1/disclosure", label: "병력 확인" },
+  { href: "/contracts", label: "계약 리스트" },
+  { href: "/performance", label: "실적" },
 ];
 
 export default function PreviewPage() {

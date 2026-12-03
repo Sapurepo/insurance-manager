@@ -28,18 +28,18 @@ const TONE: Record<AccessTone, string> = {
 const NAV = [
   { label: "오늘", href: "/" },
   { label: "고객", href: "/customers" },
+  { label: "계약", href: "/contracts" },
+  { label: "실적", href: "/performance" },
   { label: "고지의무", href: "/disclosure" },
   { label: "정보", href: "/settings/about" },
 ];
 
+/** 주소에 맞는 메뉴. 못 찾으면 "오늘". */
 const navIndex = (pathname: string) =>
-  pathname.startsWith("/customers")
-    ? 1
-    : pathname.startsWith("/disclosure")
-      ? 2
-      : pathname.startsWith("/settings")
-        ? 3
-        : 0;
+  Math.max(
+    0,
+    NAV.findIndex((n) => n.href !== "/" && pathname.startsWith(n.href)),
+  );
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -57,7 +57,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const badge = accessLabel(me.access);
   const dueCount = book ? dueToday(book, todayKst()).length : 0;
   const active = navIndex(pathname);
-  const needsBook = active !== 3;
+  const needsBook = NAV[active]!.href !== "/settings/about";
 
   return (
     <div className="min-h-dvh bg-gray-50 pb-24 md:pb-0">
@@ -133,7 +133,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <GooeyNav
           items={NAV}
           value={active}
-          size="md"
+          size="sm" // 메뉴 6개가 390px 폭에 들어가는 크기
           aria-label="주 메뉴"
           className="shadow-md"
         />
